@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photography by Stephen Horsted</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f4f4;--ink:#17191b;--mute:#666d72;--line:#d5d8da;--accent:#1f5f9e;--btn-ink:#fff;
+ color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121415;--ink:#eceeef;--mute:#9aa1a6;--line:#2c3033;--accent:#6aa8e6;--btn-ink:#101214;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121415;--ink:#eceeef;--mute:#9aa1a6;--line:#2c3033;--accent:#6aa8e6;--btn-ink:#101214;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Times New Roman",Times,"Tinos","Liberation Serif",serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+header{padding:28px 0 0}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px}
+nav a{text-decoration:none;color:var(--mute);font-size:.95rem}
+nav a:hover{color:var(--ink)}
+h1{font-weight:400;text-align:center;font-size:clamp(1.4rem,4.4vw,2.8rem);line-height:1.05;letter-spacing:-.01em;margin:clamp(12px,2vw,20px) 0 clamp(24px,4vw,44px)}
+.logo{display:block;width:clamp(72px,12vw,110px);height:auto;border-radius:50%;margin:clamp(28px,5vw,56px) auto 0}
+.by{display:block;font-size:clamp(.82rem,2.6vw,1.65rem);letter-spacing:.06em;line-height:1.3;margin-bottom:.2em}
+.car{max-width:760px;margin:0 auto}
+.frame{position:relative;aspect-ratio:3/2;background:var(--line);overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
+.slide.on{opacity:1;visibility:visible;z-index:1;transition:opacity .9s ease}
+.slide img{width:100%;height:100%;object-fit:contain;display:block}
+.nb{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font:inherit;font-size:1.5rem;line-height:1;cursor:pointer}
+.nb:hover{background:rgba(0,0,0,.7)}
+.prev{left:12px}.next{right:12px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;flex-wrap:wrap}
+.cap{margin:0;font-size:1rem;min-height:1.6em}
+.cap a{color:var(--mute)}
+.ctl{display:flex;align-items:center;gap:10px}
+.dots{display:flex;gap:8px}
+.dots button{width:11px;height:11px;border-radius:50%;border:1px solid var(--ink);background:none;padding:0;cursor:pointer}
+.dots button[aria-current="true"]{background:var(--ink)}
+.pp{font:inherit;font-size:.9rem;background:none;border:1px solid var(--line);color:var(--ink);padding:4px 12px;cursor:pointer}
+footer{margin-top:clamp(40px,7vw,88px);border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);font-size:.9rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.slide,.slide.on{transition:none}}
+img,svg image{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}.work img,.v .pic img,.slide img,.thumbs img,.frame img{pointer-events:none}.logo{pointer-events:none}#stage,#stage *{-webkit-touch-callout:none;user-select:none}</style>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <nav aria-label="Main"><div class="dd"><button type="button" class="ddb" aria-haspopup="true" aria-expanded="false">The Photographs ▾</button><div class="ddm"><a href="/gazebo/">Gazebo</a><a href="/gazebo-ii/">Gazebo II</a><a href="/overlooked/">Overlooked</a><a href="/overlooked-ii/">Overlooked II</a><a href="/sheffield/">Sheffield 12.11.26</a><a href="/city-rhythms/">City Rhythms</a></div></div><a href="/unframed-prints/">Unframed Prints</a><a href="/wall/">See your print on a wall</a><a href="https://claude.ai/artifact/Ce62ZiHMRyfkC1LsUW6nm5" target="_blank" rel="noopener">Book Store</a><a href="/bio/">Bio</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+<img class="logo" src="/images/3b0b04825f98.jpg" alt="Stephen Horsted logo" draggable="false">
+<h1><span class="by">Photography by</span>Stephen Horsted</h1>
+<section class="car" aria-roledescription="carousel" aria-label="Selected photographs">
+  <div class="frame" id="frame"><button class="nb prev" id="prev" type="button" aria-label="Previous photograph">‹</button><button class="nb next" id="next" type="button" aria-label="Next photograph">›</button></div>
+  <div class="bar">
+    <p class="cap" id="cap"></p>
+    <div class="ctl"><div class="dots" id="dots"></div><button class="pp" id="pp" type="button">Pause</button></div>
+  </div>
+</section>
+</main>
+<footer id="contact"><span>© <span id="yr"></span> Stephen Horsted. All images are protected by copyright and may not be reproduced without permission.</span><span><a href="mailto:steve.horsted@gmail.com">steve.horsted@gmail.com</a> · <a href="https://www.instagram.com/steve_horsted" target="_blank" rel="noopener">Instagram</a></span></footer>
+</div>
+<script>
+const POOL=[{"t": "Gazebo I", "s": "Gazebo", "u": "/gazebo/", "d": "Golden maple leaves on pale blue.", "src": "/images/19e971079a3a.jpg"}, {"t": "Gazebo III", "s": "Gazebo", "u": "/gazebo/", "d": "Two leaves on weathered glass.", "src": "/images/23b00fc0c7a0.jpg"}, {"t": "Gazebo VI", "s": "Gazebo", "u": "/gazebo/", "d": "Leaves in shadow around a pool of light.", "src": "/images/fd60277fae48.jpg"}, {"t": "Gazebo IX", "s": "Gazebo", "u": "/gazebo/", "d": "Orange maple leaves in a pale halo.", "src": "/images/eb633be54bd4.jpg"}, {"t": "Gazebo XI", "s": "Gazebo", "u": "/gazebo/", "d": "A yellow maple leaf beneath a brown leaf.", "src": "/images/ada746cbcf5e.jpg"}, {"t": "Gazebo XII", "s": "Gazebo II", "u": "/gazebo-ii/", "d": "Yellow and russet leaves on frosted glass.", "src": "/images/669f12b22141.jpg"}, {"t": "Gazebo XIV", "s": "Gazebo II", "u": "/gazebo-ii/", "d": "Golden leaves and fine debris on glass.", "src": "/images/6b28d2f9a25e.jpg"}, {"t": "Gazebo XVI", "s": "Gazebo II", "u": "/gazebo-ii/", "d": "A glowing amber leaf against deep red.", "src": "/images/93a3a4c530d3.jpg"}, {"t": "Gazebo XIX", "s": "Gazebo II", "u": "/gazebo-ii/", "d": "Serrated orange leaves in clear glass.", "src": "/images/86baa90af78b.jpg"}, {"t": "Gazebo XXI", "s": "Gazebo II", "u": "/gazebo-ii/", "d": "A single maple leaf under frost.", "src": "/images/8f134fb53c28.jpg"}, {"t": "Overlooked I", "s": "Overlooked", "u": "/overlooked/", "d": "A doorway in a black brick wall.", "src": "/images/ebdee81a23aa.jpg"}, {"t": "Overlooked IV", "s": "Overlooked", "u": "/overlooked/", "d": "A shopping trolley tipped against black brick.", "src": "/images/bde1e802ff4e.jpg"}, {"t": "Overlooked VII", "s": "Overlooked", "u": "/overlooked/", "d": "White paint on brick beside a steel shutter.", "src": "/images/635a55a83ac9.jpg"}, {"t": "Overlooked IX", "s": "Overlooked", "u": "/overlooked/", "d": "A staircase climbing a blue storage tank.", "src": "/images/266f0e666de2.jpg"}, {"t": "Overlooked XII", "s": "Overlooked", "u": "/overlooked/", "d": "Steel steps climbing a blue tank wall.", "src": "/images/f91236e8c5bc.jpg"}, {"t": "Overlooked XIII", "s": "Overlooked II", "u": "/overlooked-ii/", "d": "A concrete warehouse with a red door and pale blue doors.", "src": "/images/e9925e69c2f3.jpg"}, {"t": "Overlooked XV", "s": "Overlooked II", "u": "/overlooked-ii/", "d": "The shadow of a stair curving across blue tanks.", "src": "/images/4b63d6fe15eb.jpg"}, {"t": "Overlooked XVIII", "s": "Overlooked II", "u": "/overlooked-ii/", "d": "Peeling paint on a large black drum.", "src": "/images/5499fccdf3d0.jpg"}, {"t": "Overlooked XXI", "s": "Overlooked II", "u": "/overlooked-ii/", "d": "A faded sign and arrow on a concrete wall.", "src": "/images/08c6132f7971.jpg"}, {"t": "Overlooked XXIII", "s": "Overlooked II", "u": "/overlooked-ii/", "d": "Rust and orange paint on a steel panel.", "src": "/images/ac83e26e9025.jpg"}, {"t": "Sheffield I", "s": "Sheffield 12.11.26", "u": "/sheffield/", "d": "A blossom branch and soy sauce bottle on a sunlit restaurant table.", "src": "/images/7345e2776f82.jpg"}, {"t": "Sheffield IV", "s": "Sheffield 12.11.26", "u": "/sheffield/", "d": "A man seen through a dark shop window.", "src": "/images/c36226b9bd43.jpg"}, {"t": "Sheffield VII", "s": "Sheffield 12.11.26", "u": "/sheffield/", "d": "Paint-streaked shop windows above a black panel.", "src": "/images/b8446e84b274.jpg"}, {"t": "Sheffield XI", "s": "Sheffield 12.11.26", "u": "/sheffield/", "d": "Posters scraped from a black boarded wall.", "src": "/images/2d8dd7860a75.jpg"}, {"t": "Sheffield XIV", "s": "Sheffield 12.11.26", "u": "/sheffield/", "d": "A frosted window with a faint reflected figure.", "src": "/images/cb68deb0ece1.jpg"}, {"t": "City Rhythms 1", "s": "City Rhythms", "u": "/city-rhythms/", "d": "Blue glass facade with a woven pattern in reflection.", "src": "/images/cd74cc77ddb7.jpg"}, {"t": "City Rhythms 12", "s": "City Rhythms", "u": "/city-rhythms-ii/", "d": "A diamond lattice framing reflected buildings.", "src": "/images/358f90363b8e.jpg"}, {"t": "City Rhythms 23", "s": "City Rhythms", "u": "/city-rhythms-iii/", "d": "A man in a red coat walks past blue hoardings.", "src": "/images/015555d5d98b.jpg"}, {"t": "City Rhythms 33", "s": "City Rhythms", "u": "/city-rhythms-iv/", "d": "White graffiti on red brick beside a street sign.", "src": "/images/973a374c3b0c.jpg"}, {"t": "City Rhythms 43", "s": "City Rhythms", "u": "/city-rhythms-v/", "d": "A boarded doorway with a poster and graffiti.", "src": "/images/cb3ee2413447.jpg"}];
+const N=8,$=id=>document.getElementById(id);
+const pick=[...POOL].sort(()=>Math.random()-.5).slice(0,N);
+const frame=$("frame"),dots=$("dots");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+pick.forEach((p,i)=>{
+  const a=document.createElement("a");a.className="slide";a.href=p.u;a.target="_blank";a.rel="noopener";
+  a.setAttribute("role","group");a.setAttribute("aria-roledescription","slide");a.setAttribute("aria-label",(i+1)+" of "+N+": "+p.t);
+  const im=document.createElement("img");im.src=p.src;im.alt=p.t+": "+p.d;a.appendChild(im);frame.insertBefore(a,$("prev"));
+  const d=document.createElement("button");d.type="button";d.setAttribute("aria-label","Show photograph "+(i+1));d.onclick=()=>{go(i);restart()};dots.appendChild(d);
+});
+const slides=frame.querySelectorAll(".slide"),dbs=dots.querySelectorAll("button");
+let cur=-1,timer=null,playing=!reduce;
+function go(i){
+  cur=(i+N)%N;
+  slides.forEach((s,k)=>{s.classList.toggle("on",k===cur);s.tabIndex=k===cur?0:-1;s.setAttribute("aria-hidden",k===cur?"false":"true")});
+  dbs.forEach((b,k)=>k===cur?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"));
+  const p=pick[cur];$("cap").innerHTML="<i></i> · <a href=\"\" target=\"_blank\" rel=\"noopener\"></a>";
+  const c=$("cap");c.firstChild.textContent=p.t;const l=c.querySelector("a");l.href=p.u;l.textContent="View "+p.s;
+}
+function stop(){clearInterval(timer);timer=null}
+function start(){stop();if(playing)timer=setInterval(()=>go(cur+1),5000)}
+function restart(){if(playing)start()}
+$("prev").onclick=()=>{go(cur-1);restart()};
+$("next").onclick=()=>{go(cur+1);restart()};
+$("pp").onclick=()=>{playing=!playing;$("pp").textContent=playing?"Pause":"Play";frame.setAttribute("aria-live",playing?"off":"polite");playing?start():stop()};
+$("pp").textContent=playing?"Pause":"Play";
+frame.addEventListener("mouseenter",stop);frame.addEventListener("mouseleave",restart);
+frame.addEventListener("focusin",stop);frame.addEventListener("focusout",restart);
+frame.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){go(cur-1);restart()}if(e.key==="ArrowRight"){go(cur+1);restart()}});
+document.addEventListener("visibilitychange",()=>document.hidden?stop():restart());
+$("yr").textContent=new Date().getFullYear();
+go(0);start();
+</script>
+<script>(function(){var t="img,svg,.pic,.frame,.work,.slide,.thumbs,#stage";function hit(e){return e.target&&e.target.closest&&e.target.closest(t)}document.addEventListener("contextmenu",function(e){if(hit(e))e.preventDefault()},true);document.addEventListener("dragstart",function(e){if(hit(e))e.preventDefault()},true);})();</script><script src="/assets/site.js"></script></body>
+</html>

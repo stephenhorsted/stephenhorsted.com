@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unframed Prints – Photography by Stephen Horsted</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f4f4;--ink:#17191b;--mute:#666d72;--line:#d5d8da;--accent:#1f5f9e;--btn-ink:#fff;--paper:#fff;--shadow:0 6px 18px rgba(0,0,0,.14);
+ color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121415;--ink:#eceeef;--mute:#9aa1a6;--line:#2c3033;--accent:#6aa8e6;--btn-ink:#101214;--shadow:0 6px 18px rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121415;--ink:#eceeef;--mute:#9aa1a6;--line:#2c3033;--accent:#6aa8e6;--btn-ink:#101214;--shadow:0 6px 18px rgba(0,0,0,.6);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Times New Roman",Times,"Tinos","Liberation Serif",serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+header{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:baseline;padding:28px 0}
+.name{font-weight:600;font-size:1.05rem;letter-spacing:.01em;text-decoration:none}
+.sub{font-weight:400;color:var(--mute)}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+nav a{text-decoration:none;color:var(--mute);font-size:.95rem}
+nav a:hover{color:var(--ink)}
+nav a[aria-current="page"]{color:var(--ink);border-bottom:1px solid var(--ink)}
+.intro{padding:clamp(40px,9vw,120px) 0 clamp(32px,6vw,72px);max-width:760px}
+.intro h1{font-weight:500;font-size:clamp(2rem,5vw,3.6rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 20px}
+.intro p{color:var(--mute);margin:0;max-width:52ch;font-size:1.05rem}
+section{border-top:1px solid var(--line);padding:clamp(40px,6vw,80px) 0}
+h2{font-weight:500;font-size:1.3rem;margin:0 0 8px;letter-spacing:-.01em}
+.lead{color:var(--mute);margin:0 0 clamp(24px,4vw,48px);max-width:60ch}
+/* to-scale comparison: columns are proportional to A4 : A3 : A2 paper widths */
+.scale{display:grid;grid-template-columns:297fr 420fr 594fr;gap:clamp(10px,2.5vw,32px);align-items:end}
+.sheet{background:var(--paper);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center}
+.sheet img{display:block;object-fit:cover}
+.a4{aspect-ratio:297/210}.a4 img{width:76.97%;aspect-ratio:9/6}
+.a3{aspect-ratio:420/297}.a3 img{width:78.62%;aspect-ratio:13/8.5}
+.a2{aspect-ratio:594/420}.a2 img{width:81.25%;aspect-ratio:19/12.5}
+.sq297{aspect-ratio:1}.sq297 img{width:68.42%;aspect-ratio:1}
+.sq420{aspect-ratio:1}.sq420 img{width:72.57%;aspect-ratio:1}
+.scale.two{grid-template-columns:297fr 420fr;max-width:760px}
+.price{margin:0;font-weight:600;font-size:1.15rem}
+.cap{margin-top:12px;font-size:.9rem;color:var(--mute);line-height:1.4}
+.cap b{display:block;color:var(--ink);font-weight:600;font-size:1rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:clamp(16px,2.5vw,32px)}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);padding:clamp(20px,2.5vw,28px);display:flex;flex-direction:column;gap:14px}
+.card h3{font:italic 400 1.6rem/1.2 "Times New Roman",Times,"Tinos","Liberation Serif",serif;margin:0}
+.card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:.95rem}
+.card dt{color:var(--mute)}.card dd{margin:0}
+.buy{margin-top:auto;display:inline-block;text-align:center;text-decoration:none;background:var(--ink);color:var(--btn-ink);font:500 1rem "Times New Roman",Times,"Tinos","Liberation Serif",serif;padding:14px 20px}
+.buy:hover{background:var(--accent);color:#fff}
+.note{color:var(--mute);font-size:.9rem;margin-top:28px;max-width:70ch}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);font-size:.9rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+img,svg image{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}.work img,.v .pic img,.slide img,.thumbs img,.frame img{pointer-events:none}#stage,#stage *{-webkit-touch-callout:none;user-select:none}</style>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="name" href="/">Photography by Stephen Horsted</a>
+  <nav aria-label="Main"><div class="dd"><button type="button" class="ddb" aria-haspopup="true" aria-expanded="false">The Photographs ▾</button><div class="ddm"><a href="/gazebo/">Gazebo</a><a href="/gazebo-ii/">Gazebo II</a><a href="/overlooked/">Overlooked</a><a href="/overlooked-ii/">Overlooked II</a><a href="/sheffield/">Sheffield 12.11.26</a><a href="/city-rhythms/">City Rhythms</a></div></div><a href="/unframed-prints/" aria-current="page">Unframed Prints</a><a href="/wall/">See your print on a wall</a><a href="https://claude.ai/artifact/Ce62ZiHMRyfkC1LsUW6nm5" target="_blank" rel="noopener">Book Store</a><a href="/bio/">Bio</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="top">
+<div class="intro">
+  <h1>Unframed Prints</h1>
+  <p>Your order is printed with archival inks on Ilford Gallerie Gold Fibre Gloss paper. A traditional 100% cotton fibre archival paper 310gsm.</p>
+  <p style="margin-top:12px">Unframed prints are available in five sizes: three in landscape or portrait, and two square. Each is shown below with an example photograph, drawn to scale, so you can see how the image sits on the paper.</p>
+</div>
+
+<section id="sizes">
+  <h2>Landscape and portrait sizes</h2>
+  <p class="lead">Shown with Sheffield I in landscape. Portrait prints are the same size turned on their side. Each sheet is drawn in proportion to the others, with the image centred on the paper.</p>
+  <div class="scale">
+    <figure style="margin:0"><div class="sheet a4"><img data-ex alt="Sheffield I printed 9 by 6 inches on A4 paper"></div>
+      <figcaption class="cap"><b>A4</b>9 × 6 in image</figcaption></figure>
+    <figure style="margin:0"><div class="sheet a3"><img data-ex alt="Sheffield I printed 13 by 8.5 inches on A3 paper"></div>
+      <figcaption class="cap"><b>A3</b>13 × 8.5 in image</figcaption></figure>
+    <figure style="margin:0"><div class="sheet a2"><img data-ex alt="Sheffield I printed 19 by 12.5 inches on A2 paper"></div>
+      <figcaption class="cap"><b>A2</b>19 × 12.5 in image</figcaption></figure>
+  </div>
+</section>
+
+<section id="square">
+  <h2>Square sizes</h2>
+  <p class="lead">Shown with Gazebo V. The two sheets are drawn in proportion to each other, with the image centred.</p>
+  <div class="scale two">
+    <figure style="margin:0"><div class="sheet sq297"><img data-sq alt="Gazebo V printed 8 by 8 inches on 297 by 297 millimetre paper"></div>
+      <figcaption class="cap"><b>297 × 297 mm</b>8 × 8 in image</figcaption></figure>
+    <figure style="margin:0"><div class="sheet sq420"><img data-sq alt="Gazebo V printed 12 by 12 inches on 420 by 420 millimetre paper"></div>
+      <figcaption class="cap"><b>420 × 420 mm</b>12 × 12 in image</figcaption></figure>
+  </div>
+</section>
+
+<section id="details">
+  <h2>Sizes and ordering</h2>
+  <p class="lead">Choose a size and send an enquiry. The email opens with the size already filled in. Prices include postage and packaging for UK mainland destinations.</p>
+  <div class="cards">
+    <article class="card"><h3>Small</h3>
+      <p class="price">£60</p>
+      <dl><dt>Image</dt><dd>9 × 6 in<br><span class="sub">229 × 152 mm</span></dd><dt>Paper</dt><dd>A4<br><span class="sub">210 × 297 mm</span></dd><dt>Format</dt><dd>Landscape or portrait</dd></dl>
+      <a class="buy" data-size="9 x 6 in image on A4 paper" data-orient="1" data-price="£60" href="#">Order this size</a></article>
+    <article class="card"><h3>Medium</h3>
+      <p class="price">£120</p>
+      <dl><dt>Image</dt><dd>13 × 8.5 in<br><span class="sub">330 × 216 mm</span></dd><dt>Paper</dt><dd>A3<br><span class="sub">297 × 420 mm</span></dd><dt>Format</dt><dd>Landscape or portrait</dd></dl>
+      <a class="buy" data-size="13 x 8.5 in image on A3 paper" data-orient="1" data-price="£120" href="#">Order this size</a></article>
+    <article class="card"><h3>Large</h3>
+      <p class="price">£175</p>
+      <dl><dt>Image</dt><dd>19 × 12.5 in<br><span class="sub">483 × 318 mm</span></dd><dt>Paper</dt><dd>A2<br><span class="sub">420 × 594 mm</span></dd><dt>Format</dt><dd>Landscape or portrait</dd></dl>
+      <a class="buy" data-size="19 x 12.5 in image on A2 paper" data-orient="1" data-price="£175" href="#">Order this size</a></article>
+    <article class="card"><h3>Square small</h3>
+      <p class="price">£120</p>
+      <dl><dt>Image</dt><dd>8 × 8 in<br><span class="sub">203 × 203 mm</span></dd><dt>Paper</dt><dd>297 × 297 mm</dd></dl>
+      <a class="buy" data-size="8 x 8 in image on 297 x 297 mm paper" data-price="£120" href="#">Order this size</a></article>
+    <article class="card"><h3>Square large</h3>
+      <p class="price">£175</p>
+      <dl><dt>Image</dt><dd>12 × 12 in<br><span class="sub">305 × 305 mm</span></dd><dt>Paper</dt><dd>420 × 420 mm</dd></dl>
+      <a class="buy" data-size="12 x 12 in image on 420 x 420 mm paper" data-price="£175" href="#">Order this size</a></article>
+  </div>
+  <p class="note">Landscape and portrait sizes are shown with Sheffield I and square sizes with Gazebo V, one of the square images in the Gazebo series. Prints are supplied unframed. Ask if you would like a different photograph at any of these sizes.</p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p class="lead" style="margin:0">Questions about sizes, or a different format? <a href="mailto:steve.horsted@gmail.com">steve.horsted@gmail.com</a></p>
+</section>
+</main>
+
+<footer><span>© <span id="yr"></span> Stephen Horsted. All images are protected by copyright and may not be reproduced without permission.</span><a href="https://www.instagram.com/steve_horsted" target="_blank" rel="noopener">Instagram</a></footer>
+</div>
+
+<script>
+const EMAIL = "steve.horsted@gmail.com";
+const IMG = "/images/979b22920cbc.jpg";
+const IMGSQ = "/images/77e9bd04c041.jpg";
+document.getElementById("yr").textContent = new Date().getFullYear();
+document.querySelectorAll("img[data-ex]").forEach(i => i.src = IMG);
+document.querySelectorAll("img[data-sq]").forEach(i => i.src = IMGSQ);
+document.querySelectorAll("a.buy").forEach(a => {
+  const s = a.dataset.size, p = a.dataset.price;
+  const price = (p.startsWith("£") ? "\nPrice: " + p : "") + (a.dataset.orient ? "\nOrientation (landscape or portrait): " : "");
+  a.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Print order: " + s) +
+    "&body=" + encodeURIComponent("Hello,\n\nI'd like to order an unframed print:\n\nPhotograph: \nSize: " + s + price + "\n\nShipping address:\n");
+});
+</script>
+<script>(function(){var t="img,svg,.pic,.frame,.work,.slide,.thumbs,#stage";function hit(e){return e.target&&e.target.closest&&e.target.closest(t)}document.addEventListener("contextmenu",function(e){if(hit(e))e.preventDefault()},true);document.addEventListener("dragstart",function(e){if(hit(e))e.preventDefault()},true);})();</script><script src="/assets/site.js"></script></body>
+</html>

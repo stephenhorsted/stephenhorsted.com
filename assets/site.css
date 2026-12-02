@@ -1,0 +1,8 @@
+.dd{position:relative}
+.ddb{font:inherit;font-size:.95rem;background:none;border:0;padding:0;cursor:pointer;color:var(--mute)}
+.ddb:hover,.ddb.cur{color:var(--ink)}
+.ddm{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);z-index:50;flex-direction:column;gap:8px;min-width:190px;padding:12px 18px;background:var(--bg);border:1px solid var(--line);white-space:nowrap;text-align:left}
+.ddm.open,.dd:hover .ddm{display:flex}
+.ordbox{display:flex;flex-direction:column;gap:10px}
+.buy.pay{display:block;text-align:center;text-decoration:none}
+.ordbox a.alt{color:var(--mute)}
