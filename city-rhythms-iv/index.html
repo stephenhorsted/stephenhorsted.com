@@ -76,6 +76,7 @@ dialog::backdrop{background:rgba(10,12,13,.72)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 img,svg image{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}.work img,.v .pic img,.slide img,.thumbs img,.frame img{pointer-events:none}#stage,#stage *{-webkit-touch-callout:none;user-select:none}</style>
 <link rel="stylesheet" href="/assets/site.css">
+<style>.wallprev{display:flex;flex-direction:column;gap:8px}.wallprev h4{margin:0;font-weight:500;font-size:.95rem}.wallprev #wp{background:var(--line);min-height:120px}.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{font:inherit;font-size:.85rem;padding:6px 12px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}.seg button[aria-pressed="true"]{background:var(--ink);color:var(--btn-ink);border-color:var(--ink)}.wallprev a.fine{color:var(--mute)}</style>
 </head>
 <body>
 <div class="wrap">
@@ -113,6 +114,7 @@ img,svg image{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none
       <h3 id="vt"></h3>
       <p class="desc" id="vd"></p>
       <fieldset class="sizes" id="vs"><legend>Choose a print size</legend></fieldset>
+      <div class="wallprev"><h4>See it on your wall</h4><div id="wp" role="img" aria-label="Your chosen print on a wall, drawn to scale"></div><div class="seg" id="wprooms"></div><a class="fine" href="/wall/">Open the full wall viewer</a></div>
       <button class="buy" id="vb">Buy print</button>
       <p class="fine">Unframed print. Pay securely by card, or email your order. Prices include postage and packaging for UK mainland destinations.</p>
     </div>
@@ -167,7 +169,7 @@ function openWork(i){
     l.innerHTML='<input type="radio" name="size" value="'+s.id+'"'+(k===(list.length>2?1:0)?" checked":"")+'><span>'+lab(w,s)+'</span><span>'+money(s.price)+'</span>';
     fs.appendChild(l);
   });
-  dlg.showModal();
+  dlg.showModal();wp();
 }
 $("vb").onclick=()=>{
   const w=WORKS[cur],id=document.querySelector('input[name=size]:checked').value,s=sizesFor(w).find(x=>x.id===id);
@@ -181,12 +183,15 @@ $("vb").onclick=()=>{
   const e=document.createElement("a");e.className="fine alt";e.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Print order: "+w.title)+"&body="+encodeURIComponent(body);e.textContent="Or email your order instead";
   box.append(p,a,n,e);$("vb").insertAdjacentElement("afterend",box);
 };
-$("vs").addEventListener("change",()=>{const o=$("ordbox");if(o)o.remove()});
+$("vs").addEventListener("change",()=>{const o=$("ordbox");if(o)o.remove();wp()});
+let wpRoom="sofa";
+function wp(){const el=document.querySelector("input[name=size]:checked");if(!el||!window.WallPreview)return;const w=WORKS[cur];WallPreview.render($("wp"),{src:w.img,size:el.value,portrait:!!w.o,room:wpRoom});document.querySelectorAll("#wprooms button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===wpRoom))}
+window.addEventListener("load",()=>{if(!window.WallPreview)return;$("wprooms").innerHTML=Object.entries(WallPreview.rooms).map(([k,v])=>'<button type="button" data-r="'+k+'">'+v+'</button>').join("");$("wprooms").onclick=e=>{const b=e.target.closest("button");if(b){wpRoom=b.dataset.r;wp()}}});
 $("x").onclick=()=>dlg.close();
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 const CR=["/city-rhythms/","/city-rhythms-ii/","/city-rhythms-iii/","/city-rhythms-iv/","/city-rhythms-v/"],ME=3;
 document.querySelectorAll(".parts").forEach(p=>{p.innerHTML="<span>City Rhythms, page</span>"+CR.map((u,i)=>i===ME?'<a href="#top" aria-current="page">'+(i+1)+'</a>':'<a href="'+u+'">'+(i+1)+'</a>').join("")});
 if(ME>0){const c=$("crnav");c.href=CR[0];}
 </script>
-<script>(function(){var t="img,svg,.pic,.frame,.work,.slide,.thumbs,#stage";function hit(e){return e.target&&e.target.closest&&e.target.closest(t)}document.addEventListener("contextmenu",function(e){if(hit(e))e.preventDefault()},true);document.addEventListener("dragstart",function(e){if(hit(e))e.preventDefault()},true);})();</script><script src="/assets/site.js"></script></body>
+<script>(function(){var t="img,svg,.pic,.frame,.work,.slide,.thumbs,#stage";function hit(e){return e.target&&e.target.closest&&e.target.closest(t)}document.addEventListener("contextmenu",function(e){if(hit(e))e.preventDefault()},true);document.addEventListener("dragstart",function(e){if(hit(e))e.preventDefault()},true);})();</script><script src="/assets/wallpreview.js"></script><script src="/assets/site.js"></script></body>
 </html>
