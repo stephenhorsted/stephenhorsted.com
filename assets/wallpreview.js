@@ -51,6 +51,7 @@ function person(){if(st.person==="none")return"";const sk="#e0b99b",tp="#6f8f86"
 function ruler(vx,vw){const L=vx+150;let s=`<path d="M${L} 0V2400" stroke="#000" stroke-opacity=".4" stroke-width="4"/>`;for(let k=0;k<=4;k++){const y=2400-k*500;s+=`<path d="M${L} ${y}h45" stroke="#000" stroke-opacity=".55" stroke-width="4"/><text x="${L+60}" y="${y-12}" font-size="46" fill="#000" fill-opacity=".65">${k?k*.5+" m":""}</text>`}
  const R=vx+vw-150;return s+`<path d="M${R-1000} 2500h1000M${R-1000} 2480v40M${R} 2480v40" stroke="#000" stroke-opacity=".65" stroke-width="5"/><text x="${R-500}" y="2475" font-size="50" fill="#000" fill-opacity=".7" text-anchor="middle">1 m</text>`}
 
+function zruler(cx,cy,cw,ch){const s=cw/2800,R=cx+cw-90*s,y=cy+ch-120*s;return `<g stroke="#fff" stroke-opacity=".9" stroke-width="${9*s}"><path d="M${R-500} ${y}H${R}M${R-500} ${y-24*s}v48M${R} ${y-24*s}v48"/></g><path d="M${R-500} ${y}H${R}M${R-500} ${y-24*s}v48M${R} ${y-24*s}v48" stroke="#000" stroke-width="${5*s}"/><text x="${R-250}" y="${y-34*s}" font-size="${52*s}" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="${8*s}" paint-order="stroke">50 cm</text>`}
 var DIM={a4:[0,0],a3:[0,1],a2:[0,2],s297:[1,0],s420:[1,1]};
 window.WallPreview={rooms:ROOMS,
  render:function(el,o){
@@ -59,7 +60,8 @@ window.WallPreview={rooms:ROOMS,
   var im=z.im,pa=z.pa;if(o.portrait){im=[im[1],im[0]];pa=[pa[1],pa[0]]}
   var f=fn[st.room](),fs=f[0],top=f[1],vx=f[2],vw=f[3],vh=vw*2600/3800,vy=2600-vh,
    px=1800-pa[0]/2,py=2400-top-250-pa[1],ix=px+(pa[0]-im[0])/2,iy=py+(pa[1]-im[1])/2;
-  el.innerHTML='<svg viewBox="'+vx+' '+vy+' '+vw+' '+vh+'" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto"><defs>'+DEFS+'</defs>'+backdrop(vx,vw)+fs+'<g filter="url(#sh)">'+r(px,py,pa[0],pa[1],"#fdfdfb")+'</g><image href="'+o.src+'" x="'+ix+'" y="'+iy+'" width="'+im[0]+'" height="'+im[1]+'" preserveAspectRatio="xMidYMid slice"/>'+person()+ruler(vx,vw)+'</svg>';
+  var z2=o.zoom|0,cx=vx,cy=vy,cw=vw,ch=vh;if(z2){cw=Math.max(pa[0]*(z2===1?1.9:1.3),z2===1?800:600);ch=cw*2600/3800;cx=1800-cw/2;cy=Math.max(0,Math.min(py+pa[1]/2-ch/2,2600-ch))}
+  el.innerHTML='<svg viewBox="'+cx+' '+cy+' '+cw+' '+ch+'" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto"><defs>'+DEFS+'</defs>'+backdrop(vx,vw)+fs+'<g filter="url(#sh)">'+r(px,py,pa[0],pa[1],"#fdfdfb")+'</g><image href="'+o.src+'" x="'+ix+'" y="'+iy+'" width="'+im[0]+'" height="'+im[1]+'" preserveAspectRatio="xMidYMid slice"/>'+person()+(z2?zruler(cx,cy,cw,ch):ruler(vx,vw))+'</svg>';
   return z;
  }};
 })();

@@ -110,7 +110,7 @@ img,svg image{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none
       <h3 id="vt"></h3>
       <p class="desc" id="vd"></p>
       <fieldset class="sizes" id="vs"><legend>Choose a print size</legend></fieldset>
-      <div class="wallprev"><h4>See it on your wall</h4><div id="wp" role="img" aria-label="Your chosen print on a wall, drawn to scale"></div><div class="seg" id="wprooms"></div><a class="fine" href="/wall/">Open the full wall viewer</a></div>
+      <div class="wallprev"><h4>See it on your wall</h4><div id="wp" role="img" aria-label="Your chosen print on a wall, drawn to scale"></div><div class="seg" id="wprooms"></div><div class="seg" id="wpzoom"></div><a class="fine" href="/wall/">Open the full wall viewer</a></div>
       <button class="buy" id="vb">Buy print</button>
       <p class="fine">Unframed print. Pay securely by card, or email your order. Prices include postage and packaging for UK mainland destinations.</p>
     </div>
@@ -185,9 +185,9 @@ $("vb").onclick=()=>{
   box.append(p,a,n,e);$("vb").insertAdjacentElement("afterend",box);
 };
 $("vs").addEventListener("change",()=>{const o=$("ordbox");if(o)o.remove();wp()});
-let wpRoom="sofa";
-function wp(){const el=document.querySelector("input[name=size]:checked");if(!el||!window.WallPreview)return;const w=WORKS[cur];WallPreview.render($("wp"),{src:w.img,size:el.value,portrait:!!w.o,room:wpRoom});document.querySelectorAll("#wprooms button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===wpRoom))}
-window.addEventListener("load",()=>{if(!window.WallPreview)return;$("wprooms").innerHTML=Object.entries(WallPreview.rooms).map(([k,v])=>'<button type="button" data-r="'+k+'">'+v+'</button>').join("");$("wprooms").onclick=e=>{const b=e.target.closest("button");if(b){wpRoom=b.dataset.r;wp()}}});
+let wpRoom="sofa",wpZoom=0;
+function wp(){const el=document.querySelector("input[name=size]:checked");if(!el||!window.WallPreview)return;const w=WORKS[cur];WallPreview.render($("wp"),{src:w.img,size:el.value,portrait:!!w.o,room:wpRoom,zoom:wpZoom});document.querySelectorAll("#wpzoom button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.z===wpZoom));document.querySelectorAll("#wprooms button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===wpRoom))}
+window.addEventListener("load",()=>{if(!window.WallPreview)return;$("wprooms").innerHTML=Object.entries(WallPreview.rooms).map(([k,v])=>'<button type="button" data-r="'+k+'">'+v+'</button>').join("");$("wpzoom").innerHTML=[[0,"Whole room"],[1,"Closer"],[2,"Close-up"]].map(z=>'<button type="button" data-z="'+z[0]+'">'+z[1]+'</button>').join("");$("wpzoom").onclick=e=>{const b=e.target.closest("button");if(b){wpZoom=+b.dataset.z;wp()}};$("wprooms").onclick=e=>{const b=e.target.closest("button");if(b){wpRoom=b.dataset.r;wp()}}});
 $("x").onclick=()=>dlg.close();
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 </script>
