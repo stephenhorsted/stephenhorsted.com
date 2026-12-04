@@ -89,6 +89,7 @@ img,svg image{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none
     <div><h2>3 · Room</h2><div class="seg" id="rooms"></div></div>
     <div><h2>4 · Wall colour</h2><div class="sw" id="walls"></div></div>
     <div><h2>5 · Person for scale</h2><div class="seg" id="pers"></div><p class="fine">A person 1.7 m tall. Seated works on the sofa and the bed.</p></div>
+    <div><h2>6 · View</h2><div class="seg" id="zoom"></div><p class="fine">Closer views stay to scale. The 50 cm bar shows the size, and the person may be out of frame.</p></div>
     <div><a class="buy" id="buy" href="#">Buy this print by card</a><p class="fine">Unframed print, hung here with the bottom edge 250 mm above the furniture. The white paper border is shown at true size. Prices include postage and packaging for UK mainland destinations.</p></div>
   </div>
 </div>
@@ -103,7 +104,7 @@ const SQ=[{n:"297 mm",im:[203.2,203.2],pa:[297,297],l:"8 × 8 in image on 297 ×
 const WALLS=[["White","#f2f1ee"],["Warm grey","#d6d0c7"],["Sage","#b7c3ae"],["Dusty blue","#a9b9c8"],["Charcoal","#3d4146"]];
 const ROOMS={sofa:"Living room",side:"Sideboard",bed:"Bedroom"};
 const $=id=>document.getElementById(id);
-const st={i:PHOTOS.findIndex(p=>p.t==="Sheffield I"),size:1,room:"sofa",wall:0,person:"stand"};
+const st={i:PHOTOS.findIndex(p=>p.t==="Sheffield I"),size:1,room:"sofa",wall:0,person:"stand",zoom:0};
 const r=(x,y,w,h,f,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}"/>`;
 const ro=(x,y,w,h,f,o,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" fill-opacity="${o}"/>`;
 const gr=(id,a,b,h)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${h?1:0}" y2="${h?0:1}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
@@ -150,12 +151,15 @@ function person(){if(st.person==="none")return"";const sk="#e0b99b",tp="#6f8f86"
 function ruler(vx,vw){const L=vx+150;let s=`<path d="M${L} 0V2400" stroke="#000" stroke-opacity=".4" stroke-width="4"/>`;for(let k=0;k<=4;k++){const y=2400-k*500;s+=`<path d="M${L} ${y}h45" stroke="#000" stroke-opacity=".55" stroke-width="4"/><text x="${L+60}" y="${y-12}" font-size="46" fill="#000" fill-opacity=".65">${k?k*.5+" m":""}</text>`}
  const R=vx+vw-150;return s+`<path d="M${R-1000} 2500h1000M${R-1000} 2480v40M${R} 2480v40" stroke="#000" stroke-opacity=".65" stroke-width="5"/><text x="${R-500}" y="2475" font-size="50" fill="#000" fill-opacity=".7" text-anchor="middle">1 m</text>`}
 const list=()=>PHOTOS[st.i].q?SQ:RECT;
+function zruler(cx,cy,cw,ch){const s=cw/2800,R=cx+cw-90*s,y=cy+ch-120*s;return `<g stroke="#fff" stroke-opacity=".9" stroke-width="${9*s}"><path d="M${R-500} ${y}H${R}M${R-500} ${y-24*s}v48M${R} ${y-24*s}v48"/></g><path d="M${R-500} ${y}H${R}M${R-500} ${y-24*s}v48M${R} ${y-24*s}v48" stroke="#000" stroke-width="${5*s}"/><text x="${R-250}" y="${y-34*s}" font-size="${52*s}" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="${8*s}" paint-order="stroke">50 cm</text>`}
 function draw(){const p=PHOTOS[st.i],z=list()[Math.min(st.size,list().length-1)];
  let [im,pa]=[z.im,z.pa];if(p.o){im=[im[1],im[0]];pa=[pa[1],pa[0]]}
  const [fs,top,vx,vw]=fn[st.room](),vh=vw*2600/3800,vy=2600-vh,px=1800-pa[0]/2,py=2400-top-250-pa[1],ix=px+(pa[0]-im[0])/2,iy=py+(pa[1]-im[1])/2;
- $("stage").innerHTML=`<svg viewBox="${vx} ${vy} ${vw} ${vh}" xmlns="http://www.w3.org/2000/svg"><defs>${DEFS}</defs>
+ let cx=vx,cy=vy,cw=vw,ch=vh;
+ if(st.zoom){cw=Math.max(pa[0]*(st.zoom===1?1.9:1.3),st.zoom===1?800:600);ch=cw*2600/3800;cx=1800-cw/2;cy=Math.max(0,Math.min(py+pa[1]/2-ch/2,2600-ch))}
+ $("stage").innerHTML=`<svg viewBox="${cx} ${cy} ${cw} ${ch}" xmlns="http://www.w3.org/2000/svg"><defs>${DEFS}</defs>
  ${backdrop(vx,vw)}
- ${fs}<g filter="url(#sh)">${r(px,py,pa[0],pa[1],"#fdfdfb")}</g><image href="${p.src}" x="${ix}" y="${iy}" width="${im[0]}" height="${im[1]}" preserveAspectRatio="xMidYMid slice"/>${person()}${ruler(vx,vw)}</svg>`;
+ ${fs}<g filter="url(#sh)">${r(px,py,pa[0],pa[1],"#fdfdfb")}</g><image href="${p.src}" x="${ix}" y="${iy}" width="${im[0]}" height="${im[1]}" preserveAspectRatio="xMidYMid slice"/>${person()}${st.zoom?zruler(cx,cy,cw,ch):ruler(vx,vw)}</svg>`;
  const rd=a=>Math.round(a);
  $("info").innerHTML=`<b>${p.t}</b> · ${z.l} · <b>£${z.p}</b><br>Paper ${rd(pa[0])} × ${rd(pa[1])} mm, image ${rd(im[0])} × ${rd(im[1])} mm.<br>Buying by card: type “${p.t}” in the Photo title box at checkout.`;
  $("buy").target="_blank";$("buy").rel="noopener";$("buy").href=({"A4": "https://buy.stripe.com/5kQ00igunfhcbaD0Dq4Ni0s", "A3": "https://buy.stripe.com/aFaeVcemfed8baD99W4Ni0r", "A2": "https://buy.stripe.com/bJe7sK6TN1qm7Yr1Hu4Ni0j", "297 mm": "https://buy.stripe.com/14AbJ06TN7OK2E7ae04Ni0v", "420 mm": "https://buy.stripe.com/8x2aEWba39WSemPcm84Ni0k"})[z.n]||("mailto:"+EMAIL+"?subject="+encodeURIComponent("Print order: "+p.t+", "+z.l)+"&body="+encodeURIComponent("Hello,\n\nI'd like to order an unframed print:\n\nPhotograph: "+p.t+"\nSize: "+z.l+"\nPrice: \u00a3"+z.p+"\n\nShipping address:\n"));
@@ -163,7 +167,7 @@ function draw(){const p=PHOTOS[st.i],z=list()[Math.min(st.size,list().length-1)]
  $("sizes").innerHTML=list().map((s,k)=>`<label class="opt"><input type="radio" name="sz" value="${k}"${k===Math.min(st.size,list().length-1)?" checked":""}><span>${s.l}</span><span>£${s.p}</span></label>`).join("");
  document.querySelectorAll('input[name=sz]').forEach(e=>e.onchange=()=>{st.size=+e.value;draw()});
  document.querySelectorAll("#rooms button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===st.room));
- document.querySelectorAll("#walls button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.w===st.wall));document.querySelectorAll("#pers button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===st.person));}
+ document.querySelectorAll("#walls button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.w===st.wall));document.querySelectorAll("#pers button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===st.person));document.querySelectorAll("#zoom button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.z===st.zoom));}
 const series=[...new Set(PHOTOS.map(p=>p.s))];
 $("series").innerHTML=series.map(s=>`<option>${s}</option>`).join("");
 function filt(){const s=$("series").value;document.querySelectorAll("#thumbs button").forEach(b=>b.hidden=PHOTOS[b.dataset.i].s!==s)}
@@ -176,6 +180,8 @@ $("walls").innerHTML=WALLS.map((w,i)=>`<button type="button" data-w="${i}" title
 $("walls").onclick=e=>{const b=e.target.closest("button");if(b){st.wall=+b.dataset.w;draw()}};
 $("pers").innerHTML=[["stand","Standing"],["sit","Seated"],["none","None"]].map(([k,v])=>`<button type="button" data-p="${k}">${v}</button>`).join("");
 $("pers").onclick=e=>{const b=e.target.closest("button");if(b){st.person=b.dataset.p;draw()}};
+$("zoom").innerHTML=[[0,"Whole room"],[1,"Closer"],[2,"Close-up"]].map(([k,v])=>`<button type="button" data-z="${k}">${v}</button>`).join("");
+$("zoom").onclick=e=>{const b=e.target.closest("button");if(b){st.zoom=+b.dataset.z;draw()}};
 $("yr").textContent=new Date().getFullYear();
 draw();
 </script>
