@@ -77,7 +77,10 @@ function build(){
  apply();tick(true)}
 function intro(S){return "<small>Stephen Horsted</small><h1 style='margin-top:6px'>"+S.name+"</h1><p>"+S.intro+"</p><p>"+S.works.length+" photographs. Walk through, and click any print to see it close up.</p>"}
 
-function apply(){
+var still=null,sharp=false;
+function unsharp(){if(!sharp)return;sharp=false;arts.forEach(function(x){x.el.style.willChange=""})}
+function resharp(){still=null;sharp=true;arts.forEach(function(x){if(Math.abs(x.wz-cam.z)<700&&x.el.style.display!=="none")x.el.style.willChange="transform"})}
+function apply(){unsharp();clearTimeout(still);still=setTimeout(resharp,220);
  world.style.transform="translateZ("+P+"px) rotateX("+cam.pitch+"deg) rotateY("+cam.yaw+"deg) translate3d("+(-cam.x)+"px,"+C.EYE+"px,"+(-cam.z)+"px)"}
 function setP(){var w=stage.clientWidth,h=stage.clientHeight;P=Math.max(0.785*w,0.6*h);stage.style.perspective=P+"px";apply()}
 window.addEventListener("resize",setP);
@@ -167,7 +170,7 @@ var last=performance.now();
 
 var lb=$("lb"),lbv=$("lbv"),lbi=$("lbimg"),lz=1,lx=0,ly=0,li=0;
 function lbApply(){lbi.style.transform="translate(-50%,-50%) translate("+lx+"px,"+ly+"px) scale("+lz+")";lbv.style.cursor=lz>1?"grab":"zoom-in"}
-function openLB(i){li=i;var w=works[i];lz=1;lx=0;ly=0;lbi.src=w.src;lbi.alt=w.t+": "+w.d;$("lbt").textContent=w.t;$("lbd").textContent=w.d;$("lbb").href=w.page+"#w"+w.idx;lb.classList.add("open");lbApply()}
+function openLB(i){li=i;var w=works[i];lz=1;lx=0;ly=0;lbi.src=w.src;lbi.alt=w.t+": "+w.d;if(w.hi){var hq=new Image();hq.onload=function(){if(li===i)lbi.src=w.hi};hq.src=w.hi}$("lbt").textContent=w.t;$("lbd").textContent=w.d;$("lbb").href=w.page+"#w"+w.idx;lb.classList.add("open");lbApply()}
 function closeLB(){lb.classList.remove("open")}
 function lbStep(d){openLB((li+d+works.length)%works.length)}
 function zoomBy(f){lz=Math.max(1,Math.min(4,lz*f));if(lz===1){lx=0;ly=0}lbApply()}
