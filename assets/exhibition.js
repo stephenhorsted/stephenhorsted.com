@@ -26,12 +26,16 @@ function artDims(w){
  var iw=a>=1?L:L*a,ih=a>=1?L/a:L,pw=a>=1?s.p[0]:s.p[1],ph=a>=1?s.p[1]:s.p[0];
  if(sq){iw=ih=L;pw=ph=s.p[0]}
  return {iw:iw,ih:ih,pw:pw,ph:ph,ow:pw+2*C.FR,oh:ph+2*C.FR}}
+var K=8;
 function mkArt(wall,w,i,lx){
  var d=artDims(w),e=document.createElement("div");e.className="art";e.dataset.i=i;
- e.style.width=d.ow+"px";e.style.height=d.oh+"px";e.style.left=(lx-d.ow/2)+"px";e.style.top=(C.H-C.HANG-d.oh/2)+"px";
+ e.style.width=d.ow*K+"px";e.style.height=d.oh*K+"px";e.style.left=(lx-d.ow*K/2)+"px";e.style.top=(C.H-C.HANG-d.oh*K/2)+"px";
+ e.style.transform="translateZ(1.5px) scale("+(1/K)+")";
+ e.style.boxShadow="0 "+K+"px "+2*K+"px rgba(0,0,0,.4),"+2*K+"px "+7*K+"px "+16*K+"px rgba(0,0,0,.22)";
+ if(wall.parentNode&&0){}
  e.setAttribute("role","button");e.setAttribute("aria-label",w.t+". "+w.d);
- var p=document.createElement("div");p.className="paper";p.style.cssText="left:"+C.FR+"px;top:"+C.FR+"px;width:"+d.pw+"px;height:"+d.ph+"px";
- var im=document.createElement("img");im.alt="";im.style.cssText="left:"+(d.pw-d.iw)/2+"px;top:"+(d.ph-d.ih)/2+"px;width:"+d.iw+"px;height:"+d.ih+"px";
+ var p=document.createElement("div");p.className="paper";p.style.cssText="left:"+C.FR*K+"px;top:"+C.FR*K+"px;width:"+d.pw*K+"px;height:"+d.ph*K+"px";
+ var im=document.createElement("img");im.alt="";im.style.cssText="left:"+(d.pw-d.iw)/2*K+"px;top:"+(d.ph-d.ih)/2*K+"px;width:"+d.iw*K+"px;height:"+d.ih*K+"px";
  p.appendChild(im);e.appendChild(p);wall.appendChild(e);return {el:e,img:im,loaded:false,d:d,w:w}}
 
 function build(){
@@ -161,6 +165,7 @@ function tick(force){
  var now=performance.now();if(!force&&now-tickT<120)return;tickT=now;
  arts.forEach(function(a){var dz=Math.abs(a.wz-cam.z),near=dz<1300;
   if(near&&!a.loaded){a.img.src=works[+a.el.dataset.i].src;a.loaded=true}
+  var wk=works[+a.el.dataset.i];if(a.loaded&&!a.hiq&&wk.hi&&Math.hypot(a.wx-cam.x,a.wz-cam.z)<520){a.hiq=true;(function(a,u){var q=new Image();q.onload=function(){a.img.src=u};q.src=u})(a,wk.hi)}
   var disp=dz<2400?"":"none";if(a.el.style.display!==disp)a.el.style.display=disp});
  var rk=roomAt(cam.z);rooms.forEach(function(r,k){var disp=Math.abs(k-rk)<=1?"":"none";if(r.el.style.display!==disp)r.el.style.display=disp});
  var n=busy?-1:nearest(),h=$("hud");
