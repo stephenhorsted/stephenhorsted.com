@@ -99,6 +99,7 @@ img,svg image{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none
   <h2>Contact</h2>
   <div>
     <p>For commissions, licensing or custom sizes, <a href="mailto:steve.horsted@gmail.com">steve.horsted@gmail.com</a></p>
+  <p class="exh"><a class="exhbtn" href="/exhibition/?g=city-rhythms">Walk through as a virtual exhibition →</a></p>
   </div>
 </section>
 </main>
@@ -191,7 +192,6 @@ $("x").onclick=()=>dlg.close();
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 const CR=["/city-rhythms/","/city-rhythms-ii/","/city-rhythms-iii/","/city-rhythms-iv/","/city-rhythms-v/"],ME=4;
 document.querySelectorAll(".parts").forEach(p=>{p.innerHTML="<span>City Rhythms, page</span>"+CR.map((u,i)=>i===ME?'<a href="#top" aria-current="page">'+(i+1)+'</a>':'<a href="'+u+'">'+(i+1)+'</a>').join("")});
-if(ME>0){const c=$("crnav");c.href=CR[0];}
 </script>
-<script>(function(){var t="img,svg,.pic,.frame,.work,.slide,.thumbs,#stage";function hit(e){return e.target&&e.target.closest&&e.target.closest(t)}document.addEventListener("contextmenu",function(e){if(hit(e))e.preventDefault()},true);document.addEventListener("dragstart",function(e){if(hit(e))e.preventDefault()},true);})();</script><script src="/assets/wallpreview.js"></script><script src="/assets/site.js"></script></body>
+<script>(function(){var t="img,svg,.pic,.frame,.work,.slide,.thumbs,#stage";function hit(e){return e.target&&e.target.closest&&e.target.closest(t)}document.addEventListener("contextmenu",function(e){if(hit(e))e.preventDefault()},true);document.addEventListener("dragstart",function(e){if(hit(e))e.preventDefault()},true);})();</script><script>window.addEventListener("load",function(){var m=/^#w(\d+)$/.exec(location.hash);if(m&&window.openWork)openWork(+m[1])});</script><script src="/assets/wallpreview.js"></script><script src="/assets/site.js"></script></body>
 </html>

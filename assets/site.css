@@ -6,3 +6,4 @@
 .ordbox{display:flex;flex-direction:column;gap:10px}
 .buy.pay{display:block;text-align:center;text-decoration:none}
 .ordbox a.alt{color:var(--mute)}
+.exh{margin:18px 0 0}.exhbtn{display:inline-block;border:1px solid var(--ink);padding:9px 18px;text-decoration:none;color:var(--ink);font-size:.95rem}.exhbtn:hover{background:var(--ink);color:var(--bg)}

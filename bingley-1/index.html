@@ -87,6 +87,7 @@ img,svg image{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none
 <div class="intro">
   <h1>Bingley 1</h1>
   <p>Autumn leaves, feathers and reflections on the canal at Bingley. Available as signed prints.</p>
+  <p class="exh"><a class="exhbtn" href="/exhibition/?g=bingley-1">Walk through as a virtual exhibition →</a></p>
 </div>
 
 <div class="grid" id="work"></div>
@@ -192,5 +193,5 @@ window.addEventListener("load",()=>{if(!window.WallPreview)return;$("wprooms").i
 $("x").onclick=()=>dlg.close();
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 </script>
-<script>(function(){var t="img,svg,.pic,.frame,.work,.slide,.thumbs,#stage";function hit(e){return e.target&&e.target.closest&&e.target.closest(t)}document.addEventListener("contextmenu",function(e){if(hit(e))e.preventDefault()},true);document.addEventListener("dragstart",function(e){if(hit(e))e.preventDefault()},true);})();</script><script src="/assets/wallpreview.js"></script><script src="/assets/site.js"></script></body>
+<script>(function(){var t="img,svg,.pic,.frame,.work,.slide,.thumbs,#stage";function hit(e){return e.target&&e.target.closest&&e.target.closest(t)}document.addEventListener("contextmenu",function(e){if(hit(e))e.preventDefault()},true);document.addEventListener("dragstart",function(e){if(hit(e))e.preventDefault()},true);})();</script><script>window.addEventListener("load",function(){var m=/^#w(\d+)$/.exec(location.hash);if(m&&window.openWork)openWork(+m[1])});</script><script src="/assets/wallpreview.js"></script><script src="/assets/site.js"></script></body>
 </html>
