@@ -2,7 +2,7 @@
 "use strict";
 var $=function(i){return document.getElementById(i)};
 var D=window.EXH.series;
-var C={W:480,H:300,D:600,SLOT:130,DOORW:150,DOORH:230,EYE:160,HANG:150,FR:1.27,PER:8,LW:360};
+var C={W:480,H:300,D:600,SLOT:130,DOORW:150,DOORH:230,EYE:148,HANG:150,FR:1.27,PER:8,LW:360};
 var SIZES={s:{r:{i:22.9,p:[29.7,21]},q:{i:20.3,p:[29.7,29.7]}},m:{r:{i:33,p:[42,29.7]},q:{i:30.5,p:[42,42]}},l:{r:{i:48.3,p:[59.4,42]},q:{i:30.5,p:[42,42]}}};
 var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 var qs=new URLSearchParams(location.search);
