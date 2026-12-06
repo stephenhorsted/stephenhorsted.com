@@ -9,3 +9,6 @@
 .exh{margin:18px 0 0}.exhbtn{display:inline-block;border:1px solid var(--ink);padding:9px 18px;text-decoration:none;color:var(--ink);font-size:.95rem}.exhbtn:hover{background:var(--ink);color:var(--bg)}
 
 @media(min-width:900px){header{position:sticky;top:0;z-index:60;background:var(--bg);padding-top:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}}
+
+@media(max-width:899px){header{position:sticky;top:0;z-index:60;background:var(--bg);padding:8px 0 7px;gap:2px 12px;border-bottom:1px solid var(--line)}header nav{gap:2px 13px}header nav a,header .ddb{font-size:.8rem}header .name{font-size:.88rem}}
+@media(max-width:899px){header .dd{position:static}header .ddm{left:0;right:auto;transform:none;top:100%;max-height:calc(100vh - 150px);overflow-y:auto;border-top:0}}
