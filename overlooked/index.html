@@ -35,7 +35,7 @@ nav a[aria-current="page"]{color:var(--ink);border-bottom:1px solid var(--ink)}
 .intro h1{font-weight:500;font-size:clamp(2rem,5vw,3.6rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 20px}
 .intro p{color:var(--mute);margin:0;max-width:52ch;font-size:1.05rem}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);column-gap:clamp(20px,3vw,40px);padding-bottom:clamp(60px,9vw,120px)}
-.work:nth-child(1),.work:nth-child(6){grid-column:1/-1}
+.work:nth-child(1),.work:nth-child(6){grid-column:1/-1;width:min(100%,860px);justify-self:center}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.work:nth-child(1),.work:nth-child(6){grid-column:auto}}
 .work{all:unset;display:block;cursor:pointer;break-inside:avoid;margin-bottom:clamp(28px,4vw,56px)}
 .work:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
