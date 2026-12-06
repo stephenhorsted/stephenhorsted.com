@@ -34,9 +34,8 @@ nav a[aria-current="page"]{color:var(--ink);border-bottom:1px solid var(--ink)}
 .intro{padding:clamp(40px,9vw,120px) 0 clamp(32px,6vw,72px);max-width:760px}
 .intro h1{font-weight:500;font-size:clamp(2rem,5vw,3.6rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 20px}
 .intro p{color:var(--mute);margin:0;max-width:52ch;font-size:1.05rem}
-.grid{columns:2;column-gap:clamp(20px,3vw,40px);padding-bottom:clamp(60px,9vw,120px)}
-@media(min-width:1100px){.grid{columns:3}}
-@media(max-width:700px){.grid{columns:1}}
+.grid{columns:3;column-gap:clamp(20px,3vw,40px);padding-bottom:clamp(60px,9vw,120px)}
+@media(max-width:760px){.grid{columns:2}}@media(max-width:480px){.grid{columns:1}}
 .work{all:unset;display:block;cursor:pointer;break-inside:avoid;margin-bottom:clamp(28px,4vw,56px)}
 .work:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
 .work .frame{background:var(--line);overflow:hidden}

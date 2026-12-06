@@ -4,7 +4,7 @@ const SQ=[{n:"297 mm",im:[203.2,203.2],pa:[297,297],l:"8 × 8 in image on 297 ×
 const WALLS=[["White","#f2f1ee"],["Warm grey","#d6d0c7"],["Sage","#b7c3ae"],["Dusty blue","#a9b9c8"],["Charcoal","#3d4146"]];
 const ROOMS={sofa:"Living room",side:"Sideboard",bed:"Bedroom"};
 const $=id=>document.getElementById(id);
-const st={room:"sofa",wall:0,person:"stand"};
+const st={room:"sofa",wall:0,person:"none"};
 const r=(x,y,w,h,f,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}"/>`;
 const ro=(x,y,w,h,f,o,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" fill-opacity="${o}"/>`;
 const gr=(id,a,b,h)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${h?1:0}" y2="${h?0:1}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
@@ -56,7 +56,7 @@ var DIM={a4:[0,0],a3:[0,1],a2:[0,2],s297:[1,0],s420:[1,1]};
 window.WallPreview={rooms:ROOMS,
  render:function(el,o){
   var d=DIM[o.size],z=(d[0]?SQ:RECT)[d[1]];
-  st.room=o.room||"sofa";st.person=o.person||"stand";
+  st.room=o.room||"sofa";st.person=o.person||"none";
   var im=z.im,pa=z.pa;if(o.portrait){im=[im[1],im[0]];pa=[pa[1],pa[0]]}
   var f=fn[st.room](),fs=f[0],top=f[1],vx=f[2],vw=f[3],vh=vw*2600/3800,vy=2600-vh,
    px=1800-pa[0]/2,py=2400-top-250-pa[1],ix=px+(pa[0]-im[0])/2,iy=py+(pa[1]-im[1])/2;

@@ -76,7 +76,7 @@ img,svg image{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none
 <main id="top">
 <div class="intro">
   <h1>See Your Print on a Wall</h1>
-  <p>Choose a photograph and a print size, then see it hung above a sofa, a sideboard or a bed. Everything is drawn to the same scale, so you can judge the size against the furniture, the ruler and a person standing or sitting beside it.</p>
+  <p>Choose a photograph and a print size, then see it hung above a sofa, a sideboard or a bed. Everything is drawn to the same scale, so you can judge the size against the furniture and the ruler.</p>
 </div>
 <div class="tool">
   <div class="stagewrap">
@@ -88,8 +88,7 @@ img,svg image{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none
     <div><h2>2 · Print size</h2><div id="sizes"></div></div>
     <div><h2>3 · Room</h2><div class="seg" id="rooms"></div></div>
     <div><h2>4 · Wall colour</h2><div class="sw" id="walls"></div></div>
-    <div><h2>5 · Person for scale</h2><div class="seg" id="pers"></div><p class="fine">A person 1.7 m tall. Seated works on the sofa and the bed.</p></div>
-    <div><h2>6 · View</h2><div class="seg" id="zoom"></div><p class="fine">Closer views stay to scale. The 50 cm bar shows the size, and the person may be out of frame.</p></div>
+    <div><h2>5 · View</h2><div class="seg" id="zoom"></div><p class="fine">Closer views stay to scale. The 50 cm bar shows the size.</p></div>
     <div><a class="buy" id="buy" href="#">Buy this print by card</a><p class="fine">Unframed print, hung here with the bottom edge 250 mm above the furniture. The white paper border is shown at true size. Prices include postage and packaging for UK mainland destinations.</p></div>
   </div>
 </div>
@@ -104,7 +103,7 @@ const SQ=[{n:"297 mm",im:[203.2,203.2],pa:[297,297],l:"8 × 8 in image on 297 ×
 const WALLS=[["White","#f2f1ee"],["Warm grey","#d6d0c7"],["Sage","#b7c3ae"],["Dusty blue","#a9b9c8"],["Charcoal","#3d4146"]];
 const ROOMS={sofa:"Living room",side:"Sideboard",bed:"Bedroom"};
 const $=id=>document.getElementById(id);
-const st={i:PHOTOS.findIndex(p=>p.t==="Sheffield I"),size:1,room:"sofa",wall:0,person:"stand",zoom:0};
+const st={i:PHOTOS.findIndex(p=>p.t==="Sheffield I"),size:1,room:"sofa",wall:0,person:"none",zoom:0};
 const r=(x,y,w,h,f,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}"/>`;
 const ro=(x,y,w,h,f,o,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" fill-opacity="${o}"/>`;
 const gr=(id,a,b,h)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${h?1:0}" y2="${h?0:1}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
@@ -167,7 +166,7 @@ function draw(){const p=PHOTOS[st.i],z=list()[Math.min(st.size,list().length-1)]
  $("sizes").innerHTML=list().map((s,k)=>`<label class="opt"><input type="radio" name="sz" value="${k}"${k===Math.min(st.size,list().length-1)?" checked":""}><span>${s.l}</span><span>£${s.p}</span></label>`).join("");
  document.querySelectorAll('input[name=sz]').forEach(e=>e.onchange=()=>{st.size=+e.value;draw()});
  document.querySelectorAll("#rooms button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===st.room));
- document.querySelectorAll("#walls button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.w===st.wall));document.querySelectorAll("#pers button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===st.person));document.querySelectorAll("#zoom button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.z===st.zoom));}
+ document.querySelectorAll("#walls button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.w===st.wall));document.querySelectorAll("#zoom button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.z===st.zoom));}
 const series=[...new Set(PHOTOS.map(p=>p.s))];
 $("series").innerHTML=series.map(s=>`<option>${s}</option>`).join("");
 function filt(){const s=$("series").value;document.querySelectorAll("#thumbs button").forEach(b=>b.hidden=PHOTOS[b.dataset.i].s!==s)}
@@ -178,8 +177,6 @@ $("rooms").innerHTML=Object.entries(ROOMS).map(([k,v])=>`<button type="button" d
 $("rooms").onclick=e=>{const b=e.target.closest("button");if(b){st.room=b.dataset.r;draw()}};
 $("walls").innerHTML=WALLS.map((w,i)=>`<button type="button" data-w="${i}" title="${w[0]}" aria-label="${w[0]}" style="background:${w[1]}"></button>`).join("");
 $("walls").onclick=e=>{const b=e.target.closest("button");if(b){st.wall=+b.dataset.w;draw()}};
-$("pers").innerHTML=[["stand","Standing"],["sit","Seated"],["none","None"]].map(([k,v])=>`<button type="button" data-p="${k}">${v}</button>`).join("");
-$("pers").onclick=e=>{const b=e.target.closest("button");if(b){st.person=b.dataset.p;draw()}};
 $("zoom").innerHTML=[[0,"Whole room"],[1,"Closer"],[2,"Close-up"]].map(([k,v])=>`<button type="button" data-z="${k}">${v}</button>`).join("");
 $("zoom").onclick=e=>{const b=e.target.closest("button");if(b){st.zoom=+b.dataset.z;draw()}};
 $("yr").textContent=new Date().getFullYear();
