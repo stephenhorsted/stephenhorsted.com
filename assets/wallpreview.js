@@ -1,6 +1,6 @@
 (function(){
 const RECT=[{n:"A4",im:[228.6,152.4],pa:[297,210],l:"9 × 6 in image on A4 paper",p:60},{n:"A3",im:[330.2,215.9],pa:[420,297],l:"13 × 8.5 in image on A3 paper",p:120},{n:"A2",im:[482.6,317.5],pa:[594,420],l:"19 × 12.5 in image on A2 paper",p:175}];
-const SQ=[{n:"297 mm",im:[203.2,203.2],pa:[297,297],l:"8 × 8 in image on 297 × 297 mm paper",p:120},{n:"420 mm",im:[304.8,304.8],pa:[420,420],l:"12 × 12 in image on 420 × 420 mm paper",p:175}];
+const SQ=[{n:"297 mm",im:[203.2,203.2],pa:[297,297],l:"8 × 8 in image on 297 × 297 mm paper",p:90},{n:"420 mm",im:[304.8,304.8],pa:[420,420],l:"12 × 12 in image on 420 × 420 mm paper",p:175}];
 const WALLS=[["White","#f2f1ee"],["Warm grey","#d6d0c7"],["Sage","#b7c3ae"],["Dusty blue","#a9b9c8"],["Charcoal","#3d4146"]];
 const ROOMS={sofa:"Living room",side:"Sideboard",bed:"Bedroom"};
 const $=id=>document.getElementById(id);
