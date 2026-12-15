@@ -74,7 +74,6 @@ dialog::backdrop{background:rgba(10,12,13,.72)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 img,svg image{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}.work img,.v .pic img,.slide img,.thumbs img,.frame img{pointer-events:none}#stage,#stage *{-webkit-touch-callout:none;user-select:none}</style>
 <link rel="stylesheet" href="/assets/site.css">
-<style>.wallprev{display:flex;flex-direction:column;gap:8px}.wallprev h4{margin:0;font-weight:500;font-size:.95rem}.wallprev #wp{background:var(--line);min-height:120px}.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{font:inherit;font-size:.85rem;padding:6px 12px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}.seg button[aria-pressed="true"]{background:var(--ink);color:var(--btn-ink);border-color:var(--ink)}.wallprev a.fine{color:var(--mute)}</style>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "87abb4fadba144d280762fd4b9ba5197"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -107,12 +106,11 @@ img,svg image{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none
 <dialog id="dlg" aria-label="Photograph and print options">
   <button class="close" id="x" aria-label="Close">×</button>
   <div class="v">
-    <div class="pic"><img id="vi" alt=""></div>
+    <div class="pic"><div class="pv"><div class="fw" id="pfw"><div class="fr" id="pfr"><div class="sheet" id="psheet"><img id="vi" alt=""></div></div></div><p class="pcap" id="pcap"></p><div class="seg" id="pframes" role="group" aria-label="View the print unframed or in a frame"></div></div></div>
     <div class="info">
       <h3 id="vt"></h3>
       <p class="desc" id="vd"></p>
       <fieldset class="sizes" id="vs"><legend>Choose a print size</legend></fieldset>
-      <div class="wallprev"><h4>See it on your wall</h4><div id="wp" role="img" aria-label="Your chosen print on a wall, drawn to scale"></div><div class="seg" id="wprooms"></div><div class="seg" id="wpzoom"></div><a class="fine" href="/wall/">Open the full wall viewer</a></div>
       <button class="buy" id="vb">Buy print</button>
       <p class="fine">Unframed print. Pay securely by card, or email your order. Prices include postage and packaging for UK mainland destinations.</p>
     </div>
@@ -228,11 +226,10 @@ $("vb").onclick=()=>{
   box.append(p,a,n,e);$("vb").insertAdjacentElement("afterend",box);
 };
 $("vs").addEventListener("change",()=>{const o=$("ordbox");if(o)o.remove();wp()});
-let wpRoom="sofa",wpZoom=0;
-function wp(){const el=document.querySelector("input[name=size]:checked");if(!el||!window.WallPreview)return;const w=WORKS[cur];WallPreview.render($("wp"),{src:w.img,size:el.value,portrait:!!w.o,room:wpRoom,zoom:wpZoom});document.querySelectorAll("#wpzoom button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.z===wpZoom));document.querySelectorAll("#wprooms button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===wpRoom))}
-window.addEventListener("load",()=>{if(!window.WallPreview)return;$("wprooms").innerHTML=Object.entries(WallPreview.rooms).map(([k,v])=>'<button type="button" data-r="'+k+'">'+v+'</button>').join("");$("wpzoom").innerHTML=[[0,"Whole room"],[1,"Closer"],[2,"Close-up"]].map(z=>'<button type="button" data-z="'+z[0]+'">'+z[1]+'</button>').join("");$("wpzoom").onclick=e=>{const b=e.target.closest("button");if(b){wpZoom=+b.dataset.z;wp()}};$("wprooms").onclick=e=>{const b=e.target.closest("button");if(b){wpRoom=b.dataset.r;wp()}}});
+function wp(){const el=document.querySelector("input[name=size]:checked");if(!el||!window.PrintView)return;PrintView.render({size:el.value})}
+window.addEventListener("load",()=>{if(window.PrintView)PrintView.init()});
 $("x").onclick=()=>dlg.close();
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 </script>
-<script>(function(){var t="img,svg,.pic,.frame,.work,.slide,.thumbs,#stage";function hit(e){return e.target&&e.target.closest&&e.target.closest(t)}document.addEventListener("contextmenu",function(e){if(hit(e))e.preventDefault()},true);document.addEventListener("dragstart",function(e){if(hit(e))e.preventDefault()},true);})();</script><script>window.addEventListener("load",function(){var m=/^#w(\d+)$/.exec(location.hash);if(m&&window.openWork)openWork(+m[1])});</script><script src="/assets/wallpreview.js"></script><script src="/assets/site.js"></script></body>
+<script>(function(){var t="img,svg,.pic,.frame,.work,.slide,.thumbs,#stage";function hit(e){return e.target&&e.target.closest&&e.target.closest(t)}document.addEventListener("contextmenu",function(e){if(hit(e))e.preventDefault()},true);document.addEventListener("dragstart",function(e){if(hit(e))e.preventDefault()},true);})();</script><script>window.addEventListener("load",function(){var m=/^#w(\d+)$/.exec(location.hash);if(m&&window.openWork)openWork(+m[1])});</script><script src="/assets/printview.js"></script><script src="/assets/site.js"></script></body>
 </html>
