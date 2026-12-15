@@ -15,7 +15,7 @@ function draw(){
  var img=$("vi"),fw=$("pfw"),fr=$("pfr"),sh=$("psheet");if(!img||!fw||!fr||!sh)return;
  var im=z.im.slice(),pa=z.pa.slice();
  if(!z.sq&&img.naturalWidth&&img.naturalHeight>img.naturalWidth){im=[im[1],im[0]];pa=[pa[1],pa[0]]}
- var t=frame==="none"?0:0.05*Math.max(pa[0],pa[1]),TW=pa[0]+2*t,TH=pa[1]+2*t;
+ var t=frame==="none"?0:0.026*Math.max(pa[0],pa[1]),TW=pa[0]+2*t,TH=pa[1]+2*t;
  fw.style.setProperty("--ar",(TW/TH).toFixed(4));
  fr.style.setProperty("--fp",(t/TW*100).toFixed(3)+"cqw");
  fr.className="fr "+frame;
