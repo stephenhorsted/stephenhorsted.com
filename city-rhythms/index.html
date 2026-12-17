@@ -146,17 +146,17 @@ const lab=(w,s)=>w.o?s.label.replace(/^(\S+) × (\S+) in/,"$2 × $1 in"):s.label
 /* Paste a checkout link per photo and size (Stripe Payment Link, Shopify, Etsy…).
    Leave empty and the Buy button opens a pre-filled email order instead. */
 const WORKS = [
-  {title:"City Rhythms 1", desc:"Blue glass facade with a woven pattern in reflection.", img:"/images/a6bb58366a18.jpg",k:"f", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 2", desc:"A striped tower facade beside a teal glass reflection.", img:"/images/c7664f072c69.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 3", desc:"Perforated pale panels set in a dark grid.", img:"/images/a494f88b0a8a.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 4", desc:"Triangular perforated panels in a tilted lattice.", img:"/images/f5534f37b4a5.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 5", desc:"Pyramid-shaped metal panels repeating across a facade.", img:"/images/2b1a0cdabf59.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 6", desc:"Folded metal cladding converging to a point.", img:"/images/1dfe5c8297f7.jpg",k:"f", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 7", desc:"Staggered metal blocks turning a building corner.", img:"/images/abb854aec6cc.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 8", desc:"Angular fins catching light across a wall.", img:"/images/a2115a1aaa4f.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 9", desc:"Chequered metal blocks beside a parking sign.", img:"/images/51ac42cdd5c7.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 10", desc:"Metal facets rippling down the corner of a building.", img:"/images/6e2e37be1f58.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 11", desc:"Blue windows and diagonal lines of light.", img:"/images/d8eeb3f29e56.jpg",k:"f", links:{s:"",m:"",l:""}}
+  {title:"City Rhythms 1", desc:"Blue glass facade with a woven pattern in reflection.", img:"/images/a6bb58366a18.jpg", w:1600, h:1067,k:"f", links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 2", desc:"A striped tower facade beside a teal glass reflection.", img:"/images/c7664f072c69.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 3", desc:"Perforated pale panels set in a dark grid.", img:"/images/a494f88b0a8a.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 4", desc:"Triangular perforated panels in a tilted lattice.", img:"/images/f5534f37b4a5.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 5", desc:"Pyramid-shaped metal panels repeating across a facade.", img:"/images/2b1a0cdabf59.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 6", desc:"Folded metal cladding converging to a point.", img:"/images/1dfe5c8297f7.jpg", w:1600, h:1067,k:"f", links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 7", desc:"Staggered metal blocks turning a building corner.", img:"/images/abb854aec6cc.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 8", desc:"Angular fins catching light across a wall.", img:"/images/a2115a1aaa4f.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 9", desc:"Chequered metal blocks beside a parking sign.", img:"/images/51ac42cdd5c7.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 10", desc:"Metal facets rippling down the corner of a building.", img:"/images/6e2e37be1f58.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 11", desc:"Blue windows and diagonal lines of light.", img:"/images/d8eeb3f29e56.jpg", w:1600, h:1067,k:"f", links:{s:"",m:"",l:""}}
 ];
 /* ==================================== */
 const $=id=>document.getElementById(id), money=n=>"£"+n;
@@ -165,7 +165,7 @@ const grid=$("work");
 WORKS.forEach((w,i)=>{
   const b=document.createElement("button");b.className="work"+(w.k?" "+w.k:"");b.type="button";
   b.setAttribute("aria-label","View "+w.title);
-  b.innerHTML='<div class="frame"><img alt="'+w.title+': '+w.desc+' Photograph by Stephen Horsted." src="'+w.img+'"></div><div class="cap"><span class="t">'+w.title+'</span><span class="p">From '+money(sizesFor(w)[0].price)+'</span></div>';
+  b.innerHTML='<div class="frame"><img alt="'+w.title+': '+w.desc+' Photograph by Stephen Horsted." src="'+w.img+'" width="'+w.w+'" height="'+w.h+'"'+(i>5?' loading="lazy"':'')+' decoding="async"></div><div class="cap"><span class="t">'+w.title+'</span><span class="p">From '+money(sizesFor(w)[0].price)+'</span></div>';
   b.onclick=()=>openWork(i);grid.appendChild(b);
 });
 const dlg=$("dlg");let cur=0;

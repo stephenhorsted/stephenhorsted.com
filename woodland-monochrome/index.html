@@ -137,44 +137,44 @@ const sizesFor = w => w.sq ? SQUARE : RECT;
 /* Paste a checkout link per photo and size (Stripe Payment Link, Shopify, Etsy…).
    Leave empty and the Buy button opens a pre-filled email order instead. */
 const WORKS = [
-  {title:"Woodland Monochrome I", desc:"Two slender white birches in the foreground, with bare woodland rising behind them.", img:"/images/woodland-01.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome II", desc:"Pale birch trunks and a net of fine branches on a mossy slope.", img:"/images/woodland-02.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome III", desc:"Young silver birches on a bracken-covered mound, with dark conifers behind.", img:"/images/woodland-03.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome IV", desc:"A dense stand of slender birches, their fine branches crossing in the cold light.", img:"/images/woodland-04.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome V", desc:"A single bright birch trunk standing on a mound among thin saplings.", img:"/images/woodland-05.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome VI", desc:"Tall pale birch stems rising from low bracken, lit at their bases.", img:"/images/woodland-06.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome VII", desc:"A lone birch trunk glowing in a soft haze of thin saplings.", img:"/images/woodland-07.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome VIII", desc:"A cluster of pale birch trunks above a mound of flattened bracken.", img:"/images/woodland-08.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome IX", desc:"Birches rising out of a tangle of fallen bracken stalks on a slope.", img:"/images/woodland-09.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome X", desc:"A tumbled dry stone wall overgrown with bracken beneath bare trees.", img:"/images/woodland-10.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XI", desc:"Curving pale trunks twisting through a dark tangle of bare branches.", img:"/images/woodland-11.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XII", desc:"Pale birch stems in a tangled thicket beside a woodland path.", img:"/images/woodland-12.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XIII", desc:"Lichen-spotted trunks in the foreground, with a wooden fence beyond.", img:"/images/woodland-13.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XIV", desc:"Close detail of a dry stone wall, its stones covered in moss and lichen.", img:"/images/woodland-14.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XV", desc:"A dry stone wall below bare birch woodland.", img:"/images/woodland-15.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XVI", desc:"Pale birches glowing among dark, knotted trunks above a field of reeds.", img:"/images/woodland-16.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XVII", desc:"An arching broken branch bows across a stand of birch trunks.", img:"/images/woodland-17.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XVIII", desc:"Silver birches rising from a tangle of fallen bracken.", img:"/images/woodland-18.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XIX", desc:"Tall pale birch stems above a mound of bracken.", img:"/images/woodland-19.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XX", desc:"An old oak trunk forking in a V, with young oak leaves catching the light.", img:"/images/woodland-20.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XXI", desc:"A bleached dead branch twisting among dark trunks and beech leaves.", img:"/images/woodland-21.jpg", sq:1, links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XXII", desc:"Beech leaves lit between mossy boulders and a fallen log.", img:"/images/woodland-22.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XXIII", desc:"A twisted dead branch curling away from an old trunk, with beech leaves behind.", img:"/images/woodland-23.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XXIV", desc:"A dead branch curling into an S above dark holly leaves.", img:"/images/woodland-24.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XXV", desc:"A pale, weathered branch weaving between two dark oak trunks.", img:"/images/woodland-25.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XXVI", desc:"A dead branch leaning up out of the undergrowth.", img:"/images/woodland-26.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XXVII", desc:"Three bare trees on a grassy hillside, backed by dark woodland.", img:"/images/woodland-27.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XXVIII", desc:"A slender, many-stemmed tree glowing pale against dark conifers, above a bed of bracken.", img:"/images/woodland-28.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XXIX", desc:"A smooth pale trunk forking upward from the bracken, with dark conifers behind.", img:"/images/woodland-29.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XXX", desc:"A small rowan with scattered pale leaves, rising from bracken.", img:"/images/woodland-30.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XXXI", desc:"A slender silver birch lit against dark larch.", img:"/images/woodland-31.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XXXII", desc:"A tree full of pale leaves and tangled twigs above a wooden fence and bracken.", img:"/images/woodland-32.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XXXIII", desc:"A silver birch leaning up through bracken.", img:"/images/woodland-33.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XXXIV", desc:"A pale birch trunk standing among bracken fronds.", img:"/images/woodland-34.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XXXV", desc:"A birch in full leaf, glowing beneath dark conifers.", img:"/images/woodland-35.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XXXVI", desc:"Three slender birches lit against dark woodland, with bracken below.", img:"/images/woodland-36.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XXXVII", desc:"Oak leaves caught in a web of fine twigs.", img:"/images/woodland-37.jpg", links:{s:"",m:"",l:""}},
-  {title:"Woodland Monochrome XXXVIII", desc:"Drooping branches weaving a net of fine twigs above pale leaves and bracken.", img:"/images/woodland-38.jpg", links:{s:"",m:"",l:""}}
+  {title:"Woodland Monochrome I", desc:"Two slender white birches in the foreground, with bare woodland rising behind them.", img:"/images/woodland-01.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome II", desc:"Pale birch trunks and a net of fine branches on a mossy slope.", img:"/images/woodland-02.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome III", desc:"Young silver birches on a bracken-covered mound, with dark conifers behind.", img:"/images/woodland-03.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome IV", desc:"A dense stand of slender birches, their fine branches crossing in the cold light.", img:"/images/woodland-04.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome V", desc:"A single bright birch trunk standing on a mound among thin saplings.", img:"/images/woodland-05.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome VI", desc:"Tall pale birch stems rising from low bracken, lit at their bases.", img:"/images/woodland-06.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome VII", desc:"A lone birch trunk glowing in a soft haze of thin saplings.", img:"/images/woodland-07.jpg", w:1067, h:1600, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome VIII", desc:"A cluster of pale birch trunks above a mound of flattened bracken.", img:"/images/woodland-08.jpg", w:1067, h:1600, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome IX", desc:"Birches rising out of a tangle of fallen bracken stalks on a slope.", img:"/images/woodland-09.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome X", desc:"A tumbled dry stone wall overgrown with bracken beneath bare trees.", img:"/images/woodland-10.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XI", desc:"Curving pale trunks twisting through a dark tangle of bare branches.", img:"/images/woodland-11.jpg", w:1067, h:1600, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XII", desc:"Pale birch stems in a tangled thicket beside a woodland path.", img:"/images/woodland-12.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XIII", desc:"Lichen-spotted trunks in the foreground, with a wooden fence beyond.", img:"/images/woodland-13.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XIV", desc:"Close detail of a dry stone wall, its stones covered in moss and lichen.", img:"/images/woodland-14.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XV", desc:"A dry stone wall below bare birch woodland.", img:"/images/woodland-15.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XVI", desc:"Pale birches glowing among dark, knotted trunks above a field of reeds.", img:"/images/woodland-16.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XVII", desc:"An arching broken branch bows across a stand of birch trunks.", img:"/images/woodland-17.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XVIII", desc:"Silver birches rising from a tangle of fallen bracken.", img:"/images/woodland-18.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XIX", desc:"Tall pale birch stems above a mound of bracken.", img:"/images/woodland-19.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XX", desc:"An old oak trunk forking in a V, with young oak leaves catching the light.", img:"/images/woodland-20.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XXI", desc:"A bleached dead branch twisting among dark trunks and beech leaves.", img:"/images/woodland-21.jpg", w:1600, h:1600, sq:1, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XXII", desc:"Beech leaves lit between mossy boulders and a fallen log.", img:"/images/woodland-22.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XXIII", desc:"A twisted dead branch curling away from an old trunk, with beech leaves behind.", img:"/images/woodland-23.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XXIV", desc:"A dead branch curling into an S above dark holly leaves.", img:"/images/woodland-24.jpg", w:1067, h:1600, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XXV", desc:"A pale, weathered branch weaving between two dark oak trunks.", img:"/images/woodland-25.jpg", w:1067, h:1600, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XXVI", desc:"A dead branch leaning up out of the undergrowth.", img:"/images/woodland-26.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XXVII", desc:"Three bare trees on a grassy hillside, backed by dark woodland.", img:"/images/woodland-27.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XXVIII", desc:"A slender, many-stemmed tree glowing pale against dark conifers, above a bed of bracken.", img:"/images/woodland-28.jpg", w:1067, h:1600, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XXIX", desc:"A smooth pale trunk forking upward from the bracken, with dark conifers behind.", img:"/images/woodland-29.jpg", w:1067, h:1600, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XXX", desc:"A small rowan with scattered pale leaves, rising from bracken.", img:"/images/woodland-30.jpg", w:1067, h:1600, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XXXI", desc:"A slender silver birch lit against dark larch.", img:"/images/woodland-31.jpg", w:1067, h:1600, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XXXII", desc:"A tree full of pale leaves and tangled twigs above a wooden fence and bracken.", img:"/images/woodland-32.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XXXIII", desc:"A silver birch leaning up through bracken.", img:"/images/woodland-33.jpg", w:1067, h:1600, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XXXIV", desc:"A pale birch trunk standing among bracken fronds.", img:"/images/woodland-34.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XXXV", desc:"A birch in full leaf, glowing beneath dark conifers.", img:"/images/woodland-35.jpg", w:1067, h:1600, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XXXVI", desc:"Three slender birches lit against dark woodland, with bracken below.", img:"/images/woodland-36.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XXXVII", desc:"Oak leaves caught in a web of fine twigs.", img:"/images/woodland-37.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"Woodland Monochrome XXXVIII", desc:"Drooping branches weaving a net of fine twigs above pale leaves and bracken.", img:"/images/woodland-38.jpg", w:1067, h:1600, links:{s:"",m:"",l:""}}
 ];
 /* ==================================== */
 const $=id=>document.getElementById(id), money=n=>"£"+n;
@@ -183,7 +183,7 @@ const grid=$("work");
 WORKS.forEach((w,i)=>{
   const b=document.createElement("button");b.className="work";b.type="button";
   b.setAttribute("aria-label","View "+w.title);
-  b.innerHTML='<div class="frame"><img alt="'+w.title+': '+w.desc+' Photograph by Stephen Horsted." src="'+w.img+'"></div><div class="cap"><span class="t">'+w.title+'</span><span class="p">From '+money(sizesFor(w)[0].price)+'</span></div>';
+  b.innerHTML='<div class="frame"><img alt="'+w.title+': '+w.desc+' Photograph by Stephen Horsted." src="'+w.img+'" width="'+w.w+'" height="'+w.h+'"'+(i>5?' loading="lazy"':'')+' decoding="async"></div><div class="cap"><span class="t">'+w.title+'</span><span class="p">From '+money(sizesFor(w)[0].price)+'</span></div>';
   b.onclick=()=>openWork(i);grid.appendChild(b);
 });
 const dlg=$("dlg");let cur=0;

@@ -137,17 +137,17 @@ const sizesFor = w => w.sq ? SQUARE : RECT;
 /* Paste a checkout link per photo and size (Stripe Payment Link, Shopify, Etsy…).
    Leave empty and the Buy button opens a pre-filled email order instead. */
 const WORKS = [
-  {title:"Gazebo I", desc:"Golden maple leaves on pale blue.", img:"/images/afdd9297c624.jpg", sq:1, links:{s:"",m:"",l:""}},
-  {title:"Gazebo II", desc:"Amber, pink and red leaves overlapping.", img:"/images/a3e93a94aa10.jpg", links:{s:"",m:"",l:""}},
-  {title:"Gazebo III", desc:"Two leaves on weathered glass.", img:"/images/f2220e5d61ee.jpg", sq:1, links:{s:"",m:"",l:""}},
-  {title:"Gazebo IV", desc:"Green and peach maple leaves with a twig.", img:"/images/42430b4d3910.jpg", sq:1, links:{s:"",m:"",l:""}},
-  {title:"Gazebo V", desc:"A pale yellow maple leaf on teal glass.", img:"/images/f45f9744297d.jpg", sq:1, links:{s:"",m:"",l:""}},
-  {title:"Gazebo VI", desc:"Leaves in shadow around a pool of light.", img:"/images/010a259a86bc.jpg", links:{s:"",m:"",l:""}},
-  {title:"Gazebo VII", desc:"Green and brown leaves with seed pods.", img:"/images/1e4c3582a318.jpg", sq:1, links:{s:"",m:"",l:""}},
-  {title:"Gazebo VIII", desc:"A green maple leaf among orange leaves.", img:"/images/bfb498cee45d.jpg", links:{s:"",m:"",l:""}},
-  {title:"Gazebo IX", desc:"Orange maple leaves in a pale halo.", img:"/images/163046d8b52f.jpg", sq:1, links:{s:"",m:"",l:""}},
-  {title:"Gazebo X", desc:"Yellow and olive leaves on pale glass.", img:"/images/843f80c431f3.jpg", links:{s:"",m:"",l:""}},
-  {title:"Gazebo XI", desc:"A yellow maple leaf beneath a brown leaf.", img:"/images/e07a320f4b88.jpg", sq:1, links:{s:"",m:"",l:""}},
+  {title:"Gazebo I", desc:"Golden maple leaves on pale blue.", img:"/images/afdd9297c624.jpg", w:1400, h:1400, sq:1, links:{s:"",m:"",l:""}},
+  {title:"Gazebo II", desc:"Amber, pink and red leaves overlapping.", img:"/images/a3e93a94aa10.jpg", w:1400, h:933, links:{s:"",m:"",l:""}},
+  {title:"Gazebo III", desc:"Two leaves on weathered glass.", img:"/images/f2220e5d61ee.jpg", w:1400, h:1400, sq:1, links:{s:"",m:"",l:""}},
+  {title:"Gazebo IV", desc:"Green and peach maple leaves with a twig.", img:"/images/42430b4d3910.jpg", w:1400, h:1400, sq:1, links:{s:"",m:"",l:""}},
+  {title:"Gazebo V", desc:"A pale yellow maple leaf on teal glass.", img:"/images/f45f9744297d.jpg", w:1400, h:1400, sq:1, links:{s:"",m:"",l:""}},
+  {title:"Gazebo VI", desc:"Leaves in shadow around a pool of light.", img:"/images/010a259a86bc.jpg", w:1400, h:932, links:{s:"",m:"",l:""}},
+  {title:"Gazebo VII", desc:"Green and brown leaves with seed pods.", img:"/images/1e4c3582a318.jpg", w:1400, h:1400, sq:1, links:{s:"",m:"",l:""}},
+  {title:"Gazebo VIII", desc:"A green maple leaf among orange leaves.", img:"/images/bfb498cee45d.jpg", w:1400, h:932, links:{s:"",m:"",l:""}},
+  {title:"Gazebo IX", desc:"Orange maple leaves in a pale halo.", img:"/images/163046d8b52f.jpg", w:1400, h:1400, sq:1, links:{s:"",m:"",l:""}},
+  {title:"Gazebo X", desc:"Yellow and olive leaves on pale glass.", img:"/images/843f80c431f3.jpg", w:1400, h:932, links:{s:"",m:"",l:""}},
+  {title:"Gazebo XI", desc:"A yellow maple leaf beneath a brown leaf.", img:"/images/e07a320f4b88.jpg", w:1400, h:1400, sq:1, links:{s:"",m:"",l:""}},
 ];
 /* ==================================== */
 const $=id=>document.getElementById(id), money=n=>"£"+n;
@@ -156,7 +156,7 @@ const grid=$("work");
 WORKS.forEach((w,i)=>{
   const b=document.createElement("button");b.className="work";b.type="button";
   b.setAttribute("aria-label","View "+w.title);
-  b.innerHTML='<div class="frame"><img alt="'+w.title+': '+w.desc+' Photograph by Stephen Horsted." src="'+w.img+'"></div><div class="cap"><span class="t">'+w.title+'</span><span class="p">From '+money(sizesFor(w)[0].price)+'</span></div>';
+  b.innerHTML='<div class="frame"><img alt="'+w.title+': '+w.desc+' Photograph by Stephen Horsted." src="'+w.img+'" width="'+w.w+'" height="'+w.h+'"'+(i>5?' loading="lazy"':'')+' decoding="async"></div><div class="cap"><span class="t">'+w.title+'</span><span class="p">From '+money(sizesFor(w)[0].price)+'</span></div>';
   b.onclick=()=>openWork(i);grid.appendChild(b);
 });
 const dlg=$("dlg");let cur=0;

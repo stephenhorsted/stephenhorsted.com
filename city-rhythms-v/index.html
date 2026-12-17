@@ -140,16 +140,16 @@ const lab=(w,s)=>w.o?s.label.replace(/^(\S+) × (\S+) in/,"$2 × $1 in"):s.label
 /* Paste a checkout link per photo and size (Stripe Payment Link, Shopify, Etsy…).
    Leave empty and the Buy button opens a pre-filled email order instead. */
 const WORKS = [
-  {title:"City Rhythms 43", desc:"A boarded doorway with a poster and graffiti.", img:"/images/9a2a485a6ed4.jpg",k:"f", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 44", desc:"Light and shadow on a pale brick wall.", img:"/images/5a5503d2488b.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 45", desc:"A barred window and soft light on brick.", img:"/images/518df2fab947.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 46", desc:"A yellow door with torn posters.", img:"/images/4cc36a2f91cf.jpg",o:1, links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 47", desc:"A poster-covered panel in a boarded window.", img:"/images/5cb4f1ed44bd.jpg",o:1, links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 48", desc:"Scraped posters on a dark blue wall.", img:"/images/fa99937232b5.jpg",k:"f", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 49", desc:"A rusted panel in a hoarding with flecks of blue paint.", img:"/images/d773549a0e2e.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 50", desc:"A white line across worn paving and a fallen leaf.", img:"/images/8d0258aaca6a.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 51", desc:"A fire door covered in graffiti beside a shutter.", img:"/images/84aa84082a54.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 52", desc:"Torn posters on a grey wall.", img:"/images/acc9716b0b8b.jpg", links:{s:"",m:"",l:""}}
+  {title:"City Rhythms 43", desc:"A boarded doorway with a poster and graffiti.", img:"/images/9a2a485a6ed4.jpg", w:1600, h:1067,k:"f", links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 44", desc:"Light and shadow on a pale brick wall.", img:"/images/5a5503d2488b.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 45", desc:"A barred window and soft light on brick.", img:"/images/518df2fab947.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 46", desc:"A yellow door with torn posters.", img:"/images/4cc36a2f91cf.jpg", w:1067, h:1600,o:1, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 47", desc:"A poster-covered panel in a boarded window.", img:"/images/5cb4f1ed44bd.jpg", w:1067, h:1600,o:1, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 48", desc:"Scraped posters on a dark blue wall.", img:"/images/fa99937232b5.jpg", w:1600, h:1067,k:"f", links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 49", desc:"A rusted panel in a hoarding with flecks of blue paint.", img:"/images/d773549a0e2e.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 50", desc:"A white line across worn paving and a fallen leaf.", img:"/images/8d0258aaca6a.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 51", desc:"A fire door covered in graffiti beside a shutter.", img:"/images/84aa84082a54.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 52", desc:"Torn posters on a grey wall.", img:"/images/acc9716b0b8b.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}}
 ];
 /* ==================================== */
 const $=id=>document.getElementById(id), money=n=>"£"+n;
@@ -158,7 +158,7 @@ const grid=$("work");
 WORKS.forEach((w,i)=>{
   const b=document.createElement("button");b.className="work"+(w.k?" "+w.k:"");b.type="button";
   b.setAttribute("aria-label","View "+w.title);
-  b.innerHTML='<div class="frame"><img alt="'+w.title+': '+w.desc+' Photograph by Stephen Horsted." src="'+w.img+'"></div><div class="cap"><span class="t">'+w.title+'</span><span class="p">From '+money(sizesFor(w)[0].price)+'</span></div>';
+  b.innerHTML='<div class="frame"><img alt="'+w.title+': '+w.desc+' Photograph by Stephen Horsted." src="'+w.img+'" width="'+w.w+'" height="'+w.h+'"'+(i>5?' loading="lazy"':'')+' decoding="async"></div><div class="cap"><span class="t">'+w.title+'</span><span class="p">From '+money(sizesFor(w)[0].price)+'</span></div>';
   b.onclick=()=>openWork(i);grid.appendChild(b);
 });
 const dlg=$("dlg");let cur=0;

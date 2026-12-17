@@ -140,16 +140,16 @@ const lab=(w,s)=>w.o?s.label.replace(/^(\S+) × (\S+) in/,"$2 × $1 in"):s.label
 /* Paste a checkout link per photo and size (Stripe Payment Link, Shopify, Etsy…).
    Leave empty and the Buy button opens a pre-filled email order instead. */
 const WORKS = [
-  {title:"City Rhythms 23", desc:"A man in a red coat walks past blue hoardings.", img:"/images/00eae4c4b762.jpg",k:"f", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 24", desc:"Graffiti on a blue wall of diagonal boards.", img:"/images/bc06de8b1d56.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 25", desc:"A red door beside blue roller shutters and a traffic cone.", img:"/images/cc9ee44e992e.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 26", desc:"A boarded doorway in red brick.", img:"/images/b3d064465215.jpg",o:1, links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 27", desc:"A boarded window above a pasted utility box.", img:"/images/ca5ce0e207b7.jpg",o:1, links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 28", desc:"Graffiti across teal-painted brick.", img:"/images/babf85312c15.jpg",k:"f", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 29", desc:"A white doodle above blue paint on brick.", img:"/images/fcb15a77d882.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 30", desc:"A black fence with a white tag and fallen leaves.", img:"/images/18b6a49e125e.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 31", desc:"Graffiti on yellow-framed roller shutters.", img:"/images/ccdca739e453.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 32", desc:"Patched hoardings and shutters on a brick building.", img:"/images/13fb93342c4b.jpg", links:{s:"",m:"",l:""}}
+  {title:"City Rhythms 23", desc:"A man in a red coat walks past blue hoardings.", img:"/images/00eae4c4b762.jpg", w:1600, h:1067,k:"f", links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 24", desc:"Graffiti on a blue wall of diagonal boards.", img:"/images/bc06de8b1d56.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 25", desc:"A red door beside blue roller shutters and a traffic cone.", img:"/images/cc9ee44e992e.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 26", desc:"A boarded doorway in red brick.", img:"/images/b3d064465215.jpg", w:1067, h:1600,o:1, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 27", desc:"A boarded window above a pasted utility box.", img:"/images/ca5ce0e207b7.jpg", w:1067, h:1600,o:1, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 28", desc:"Graffiti across teal-painted brick.", img:"/images/babf85312c15.jpg", w:1600, h:1067,k:"f", links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 29", desc:"A white doodle above blue paint on brick.", img:"/images/fcb15a77d882.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 30", desc:"A black fence with a white tag and fallen leaves.", img:"/images/18b6a49e125e.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 31", desc:"Graffiti on yellow-framed roller shutters.", img:"/images/ccdca739e453.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 32", desc:"Patched hoardings and shutters on a brick building.", img:"/images/13fb93342c4b.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}}
 ];
 /* ==================================== */
 const $=id=>document.getElementById(id), money=n=>"£"+n;
@@ -158,7 +158,7 @@ const grid=$("work");
 WORKS.forEach((w,i)=>{
   const b=document.createElement("button");b.className="work"+(w.k?" "+w.k:"");b.type="button";
   b.setAttribute("aria-label","View "+w.title);
-  b.innerHTML='<div class="frame"><img alt="'+w.title+': '+w.desc+' Photograph by Stephen Horsted." src="'+w.img+'"></div><div class="cap"><span class="t">'+w.title+'</span><span class="p">From '+money(sizesFor(w)[0].price)+'</span></div>';
+  b.innerHTML='<div class="frame"><img alt="'+w.title+': '+w.desc+' Photograph by Stephen Horsted." src="'+w.img+'" width="'+w.w+'" height="'+w.h+'"'+(i>5?' loading="lazy"':'')+' decoding="async"></div><div class="cap"><span class="t">'+w.title+'</span><span class="p">From '+money(sizesFor(w)[0].price)+'</span></div>';
   b.onclick=()=>openWork(i);grid.appendChild(b);
 });
 const dlg=$("dlg");let cur=0;

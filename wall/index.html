@@ -172,7 +172,7 @@ const series=[...new Set(PHOTOS.map(p=>p.s))];
 $("series").innerHTML=series.map(s=>`<option>${s}</option>`).join("");
 function filt(){const s=$("series").value;document.querySelectorAll("#thumbs button").forEach(b=>b.hidden=PHOTOS[b.dataset.i].s!==s)}
 $("series").onchange=filt;
-PHOTOS.forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.dataset.i=i;b.setAttribute("aria-label",p.t+": "+p.d);b.innerHTML=`<img alt="" src="${p.src}">`;b.onclick=()=>{st.i=i;draw()};$("thumbs").appendChild(b)});
+PHOTOS.forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.dataset.i=i;b.setAttribute("aria-label",p.t+": "+p.d);b.innerHTML=`<img alt="" src="${p.src}" loading="lazy" decoding="async">`;b.onclick=()=>{st.i=i;draw()};$("thumbs").appendChild(b)});
 $("series").value=PHOTOS[st.i].s;filt();
 $("rooms").innerHTML=Object.entries(ROOMS).map(([k,v])=>`<button type="button" data-r="${k}">${v}</button>`).join("");
 $("rooms").onclick=e=>{const b=e.target.closest("button");if(b){st.room=b.dataset.r;draw()}};

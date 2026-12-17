@@ -137,20 +137,20 @@ const sizesFor = w => w.sq ? SQUARE : RECT;
 /* Paste a checkout link per photo and size (Stripe Payment Link, Shopify, Etsy…).
    Leave empty and the Buy button opens a pre-filled email order instead. */
 const WORKS = [
-  {title:"Sheffield I", desc:"A blossom branch and soy sauce bottle on a sunlit restaurant table.", img:"/images/979b22920cbc.jpg", links:{s:"",m:"",l:""}},
-  {title:"Sheffield II", desc:"A litter bin and a postered utility box against a sandstone wall.", img:"/images/31f87f0d4863.jpg", links:{s:"",m:"",l:""}},
-  {title:"Sheffield III", desc:"A red telephone box, a litter bin and a utility box on a sandstone wall.", img:"/images/7e42ea44f9ac.jpg", links:{s:"",m:"",l:""}},
-  {title:"Sheffield IV", desc:"A man seen through a dark shop window.", img:"/images/14f81ee87584.jpg", links:{s:"",m:"",l:""}},
-  {title:"Sheffield V", desc:"Pale blue doors with graffiti on a closed building.", img:"/images/b633929e31ad.jpg", links:{s:"",m:"",l:""}},
-  {title:"Sheffield VI", desc:"A scratched shop window with a van beyond.", img:"/images/8e425d200c06.jpg", links:{s:"",m:"",l:""}},
-  {title:"Sheffield VII", desc:"Paint-streaked shop windows above a black panel.", img:"/images/558e048f5c9d.jpg", links:{s:"",m:"",l:""}},
-  {title:"Sheffield VIII", desc:"A paint-streaked shop window with a red telephone box reflected.", img:"/images/4f8a1dc3d315.jpg", links:{s:"",m:"",l:""}},
-  {title:"Sheffield IX", desc:"A black disc and peeling paint on a pale wall.", img:"/images/3a8474f64f30.jpg", links:{s:"",m:"",l:""}},
-  {title:"Sheffield X", desc:"A torn black cut-out in a shop window.", img:"/images/af76fd373e44.jpg", links:{s:"",m:"",l:""}},
-  {title:"Sheffield XI", desc:"Posters scraped from a black boarded wall.", img:"/images/16a920ba6bbb.jpg", links:{s:"",m:"",l:""}},
-  {title:"Sheffield XII", desc:"Shadows across a weathered, graffitied wall.", img:"/images/557ca9707369.jpg", links:{s:"",m:"",l:""}},
-  {title:"Sheffield XIII", desc:"A steel plate, red granite pillar and iron railings in raking light.", img:"/images/bddee1db73e3.jpg", links:{s:"",m:"",l:""}},
-  {title:"Sheffield XIV", desc:"A frosted window with a faint reflected figure.", img:"/images/e03aa14b193f.jpg", links:{s:"",m:"",l:""}}
+  {title:"Sheffield I", desc:"A blossom branch and soy sauce bottle on a sunlit restaurant table.", img:"/images/979b22920cbc.jpg", w:1600, h:1066, links:{s:"",m:"",l:""}},
+  {title:"Sheffield II", desc:"A litter bin and a postered utility box against a sandstone wall.", img:"/images/31f87f0d4863.jpg", w:1600, h:1066, links:{s:"",m:"",l:""}},
+  {title:"Sheffield III", desc:"A red telephone box, a litter bin and a utility box on a sandstone wall.", img:"/images/7e42ea44f9ac.jpg", w:1600, h:1066, links:{s:"",m:"",l:""}},
+  {title:"Sheffield IV", desc:"A man seen through a dark shop window.", img:"/images/14f81ee87584.jpg", w:1600, h:1066, links:{s:"",m:"",l:""}},
+  {title:"Sheffield V", desc:"Pale blue doors with graffiti on a closed building.", img:"/images/b633929e31ad.jpg", w:1600, h:1066, links:{s:"",m:"",l:""}},
+  {title:"Sheffield VI", desc:"A scratched shop window with a van beyond.", img:"/images/8e425d200c06.jpg", w:1600, h:1066, links:{s:"",m:"",l:""}},
+  {title:"Sheffield VII", desc:"Paint-streaked shop windows above a black panel.", img:"/images/558e048f5c9d.jpg", w:1600, h:1066, links:{s:"",m:"",l:""}},
+  {title:"Sheffield VIII", desc:"A paint-streaked shop window with a red telephone box reflected.", img:"/images/4f8a1dc3d315.jpg", w:1600, h:1066, links:{s:"",m:"",l:""}},
+  {title:"Sheffield IX", desc:"A black disc and peeling paint on a pale wall.", img:"/images/3a8474f64f30.jpg", w:1600, h:1066, links:{s:"",m:"",l:""}},
+  {title:"Sheffield X", desc:"A torn black cut-out in a shop window.", img:"/images/af76fd373e44.jpg", w:1600, h:1066, links:{s:"",m:"",l:""}},
+  {title:"Sheffield XI", desc:"Posters scraped from a black boarded wall.", img:"/images/16a920ba6bbb.jpg", w:1600, h:1066, links:{s:"",m:"",l:""}},
+  {title:"Sheffield XII", desc:"Shadows across a weathered, graffitied wall.", img:"/images/557ca9707369.jpg", w:1600, h:1066, links:{s:"",m:"",l:""}},
+  {title:"Sheffield XIII", desc:"A steel plate, red granite pillar and iron railings in raking light.", img:"/images/bddee1db73e3.jpg", w:1600, h:1066, links:{s:"",m:"",l:""}},
+  {title:"Sheffield XIV", desc:"A frosted window with a faint reflected figure.", img:"/images/e03aa14b193f.jpg", w:1600, h:1066, links:{s:"",m:"",l:""}}
 ];
 /* ==================================== */
 const $=id=>document.getElementById(id), money=n=>"£"+n;
@@ -159,7 +159,7 @@ const grid=$("work");
 WORKS.forEach((w,i)=>{
   const b=document.createElement("button");b.className="work";b.type="button";
   b.setAttribute("aria-label","View "+w.title);
-  b.innerHTML='<div class="frame"><img alt="'+w.title+': '+w.desc+' Photograph by Stephen Horsted." src="'+w.img+'"></div><div class="cap"><span class="t">'+w.title+'</span><span class="p">From '+money(sizesFor(w)[0].price)+'</span></div>';
+  b.innerHTML='<div class="frame"><img alt="'+w.title+': '+w.desc+' Photograph by Stephen Horsted." src="'+w.img+'" width="'+w.w+'" height="'+w.h+'"'+(i>5?' loading="lazy"':'')+' decoding="async"></div><div class="cap"><span class="t">'+w.title+'</span><span class="p">From '+money(sizesFor(w)[0].price)+'</span></div>';
   b.onclick=()=>openWork(i);grid.appendChild(b);
 });
 const dlg=$("dlg");let cur=0;

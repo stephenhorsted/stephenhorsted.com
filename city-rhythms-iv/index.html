@@ -140,16 +140,16 @@ const lab=(w,s)=>w.o?s.label.replace(/^(\S+) × (\S+) in/,"$2 × $1 in"):s.label
 /* Paste a checkout link per photo and size (Stripe Payment Link, Shopify, Etsy…).
    Leave empty and the Buy button opens a pre-filled email order instead. */
 const WORKS = [
-  {title:"City Rhythms 33", desc:"White graffiti on red brick beside a street sign.", img:"/images/ab3e7dce6f41.jpg",k:"f", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 34", desc:"Red brick, a drainpipe and a perforated metal shutter.", img:"/images/9d861787c960.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 35", desc:"A peeling shopfront beneath a street lamp.", img:"/images/793eec36f0c4.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 36", desc:"A shuttered shopfront and a bare tree.", img:"/images/f0bdca6a8a26.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 37", desc:"Grey shutters at a pavement shelter.", img:"/images/93a295100e4d.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 38", desc:"A bus shelter in front of a graffiti-covered brick wall.", img:"/images/40f0e8784896.jpg",k:"f", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 39", desc:"Layers of graffiti and posters on a white wall.", img:"/images/832e119837ba.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 40", desc:"Torn red posters and black paint on a wall.", img:"/images/f36c22c22535.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 41", desc:"Tagging on a grey roller shutter.", img:"/images/8a48be477ee2.jpg", links:{s:"",m:"",l:""}},
-  {title:"City Rhythms 42", desc:"Words scrawled on a grey roller shutter.", img:"/images/3e527293a099.jpg", links:{s:"",m:"",l:""}}
+  {title:"City Rhythms 33", desc:"White graffiti on red brick beside a street sign.", img:"/images/ab3e7dce6f41.jpg", w:1600, h:1067,k:"f", links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 34", desc:"Red brick, a drainpipe and a perforated metal shutter.", img:"/images/9d861787c960.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 35", desc:"A peeling shopfront beneath a street lamp.", img:"/images/793eec36f0c4.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 36", desc:"A shuttered shopfront and a bare tree.", img:"/images/f0bdca6a8a26.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 37", desc:"Grey shutters at a pavement shelter.", img:"/images/93a295100e4d.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 38", desc:"A bus shelter in front of a graffiti-covered brick wall.", img:"/images/40f0e8784896.jpg", w:1600, h:1067,k:"f", links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 39", desc:"Layers of graffiti and posters on a white wall.", img:"/images/832e119837ba.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 40", desc:"Torn red posters and black paint on a wall.", img:"/images/f36c22c22535.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 41", desc:"Tagging on a grey roller shutter.", img:"/images/8a48be477ee2.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}},
+  {title:"City Rhythms 42", desc:"Words scrawled on a grey roller shutter.", img:"/images/3e527293a099.jpg", w:1600, h:1067, links:{s:"",m:"",l:""}}
 ];
 /* ==================================== */
 const $=id=>document.getElementById(id), money=n=>"£"+n;
@@ -158,7 +158,7 @@ const grid=$("work");
 WORKS.forEach((w,i)=>{
   const b=document.createElement("button");b.className="work"+(w.k?" "+w.k:"");b.type="button";
   b.setAttribute("aria-label","View "+w.title);
-  b.innerHTML='<div class="frame"><img alt="'+w.title+': '+w.desc+' Photograph by Stephen Horsted." src="'+w.img+'"></div><div class="cap"><span class="t">'+w.title+'</span><span class="p">From '+money(sizesFor(w)[0].price)+'</span></div>';
+  b.innerHTML='<div class="frame"><img alt="'+w.title+': '+w.desc+' Photograph by Stephen Horsted." src="'+w.img+'" width="'+w.w+'" height="'+w.h+'"'+(i>5?' loading="lazy"':'')+' decoding="async"></div><div class="cap"><span class="t">'+w.title+'</span><span class="p">From '+money(sizesFor(w)[0].price)+'</span></div>';
   b.onclick=()=>openWork(i);grid.appendChild(b);
 });
 const dlg=$("dlg");let cur=0;
